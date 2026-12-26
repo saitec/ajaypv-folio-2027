@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { play } from "tonette";
 import { setTheme, useTheme } from "@/lib/theme";
 import { Machine } from "./Machine";
+import { SoundSwitch } from "./Sound";
 
 export function Header() {
   const theme = useTheme();
@@ -17,7 +19,9 @@ export function Header() {
 
   /** The new theme spreads out from the switch. */
   const swap = ({ x, y }: { x: number; y: number }) => {
-    const next = theme === "dark" ? "light" : "dark";
+    const next = theme === "dark" ? "light" : "dark", click = () => play("toggle", next === "light" ? { transpose: -5 } : {});
+    // browsers allow no sound until a finger has let go, so the very first tap waits for that
+    if (navigator.userActivation?.isActive === false) addEventListener("pointerup", click, { once: true, capture: true }); else click();
     const go = document.startViewTransition;
     if (!go || matchMedia("(prefers-reduced-motion: reduce)").matches) return setTheme(next);
     go.call(document, () => setTheme(next)).ready.then(() => {
@@ -39,6 +43,7 @@ export function Header() {
         <a href="#about">About</a>
         <a href="#contact">Say hi</a>
       </nav>
+      <SoundSwitch />
     </header>
     <Machine name="toggle" eager on={theme === "dark"} onPress={swap} label="Dark mode" className={`switch ${away ? "away" : ""}`} />
     </>

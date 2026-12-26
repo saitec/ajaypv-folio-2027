@@ -51,9 +51,12 @@ h1, h2, .big, .name, .post, .pattern { font-weight: 900; font-stretch: 112%; let
 
 /* Top */
 .top { position: fixed; z-index: 50; inset: 0 0 auto; height: 84px; padding-inline: var(--edge); display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); font-size: 1.125rem; font-weight: 700; pointer-events: none; }
-.top > * { pointer-events: auto; }
+.top > * { pointer-events: auto; white-space: nowrap; }
 .top a { padding-block: 10px; }
 .top nav { display: flex; gap: inherit; margin-left: auto; }
+.hush { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; position: relative; cursor: var(--c-hand); }
+.hush::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 3px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale 0.25s cubic-bezier(0.3, 0, 0.1, 1); }
+.hush[aria-pressed="false"]::after { scale: 1 1; }
 .me { font-weight: 900; font-stretch: 112%; letter-spacing: -0.03em; }
 .top { padding-right: calc(var(--edge) + 138px); transition: translate 0.45s cubic-bezier(0.3, 0, 0.1, 1); }
 .top[data-away="true"]:not(:focus-within) { translate: 0 -100%; }
@@ -224,3 +227,4 @@ p { text-wrap: pretty; }
 /* On a phone it only shows while the page is moving */
 @media (max-width: 760px), (pointer: coarse) { .tube { --u: 0.5px; pointer-events: none; opacity: 0; transition: opacity 0.5s; } .tube[data-on] { opacity: 1; transition-duration: 0.15s; } }
 @media print, (scripting: none) { .tube { display: none; } }
+@media (max-width: 380px) { .top nav a[href="#work"] { display: none; } } /* it is the next thing on the page anyway */

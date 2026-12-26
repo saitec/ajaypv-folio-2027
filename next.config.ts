@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
+import { withTonette } from "tonette/next";
 
 // NEXT_PUBLIC_BASE: "" on ajaypv.com, "/repo-name" on GitHub Pages.
 const base = process.env.NEXT_PUBLIC_BASE ?? "";
-export default {
+const config: NextConfig = {
   output: "export",
   basePath: base.startsWith("/") ? base : "",
   images: { unoptimized: true },
   devIndicators: false,
-} satisfies NextConfig;
+};
+
+// While developing, this lets the sound panel save into the code. It does nothing in a build.
+export default withTonette(config);

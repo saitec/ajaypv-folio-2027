@@ -151,6 +151,40 @@ const checks = {
     await until(p, () => document.querySelector("#contact [aria-live]").textContent.startsWith("Copied"), "it never said copied");
     ok((await p.evaluate(() => navigator.clipboard.readText())) === "ajay@shopos.ai", "wrong thing copied");
   },
+  async "each moment has its own sound, and scrolling has none"(open) {
+    const p = await open({ ears: true, permissions: ["clipboard-read", "clipboard-write"] }), heard = () => p.evaluate(() => window.__heard.map((h) => h.join())), seen = new Map();
+    const one = async (what, act, wait = 500) => { // one press, one sound, and not one we had before
+      const n = (await heard()).length; await act(); await p.waitForTimeout(wait);
+      const h = (await heard()).slice(n); ok(h.length === 1, `${what} made ${h.length} sounds`);
+      ok(!seen.has(h[0]), `${what} sounds the same as ${seen.get(h[0])}`); seen.set(h[0], what);
+    };
+    for (const q of [".grid6", "#sloosh", "#shopos", "#spuddish", "#polygon", "#flipkart", "#scapic", "#cisco", ".posts", ".desk", "#contact", ".hero"]) { await go(p, q); await p.waitForTimeout(900); }
+    ok((await heard()).length === 0, "it made a sound by itself");
+    for (const k of ["a1", "j", "a2", "y"].reverse()) await one(k, () => p.click(`[data-machine="${k}"]`));
+    for (const m of ["sloosh", "shopos", "spuddish", "polygon", "flipkart", "scapic", "cisco"]) { await go(p, `.piece [data-machine="${m}"]`); await p.waitForTimeout(300); await one(m, () => p.click(`.piece [data-machine="${m}"]`)); }
+    await go(p, ".grid6"); for (let i = 0; i < 6; i++) await one(`cursor ${i}`, () => p.click(`.grid6 .toy >> nth=${i}`));
+    await go(p, "#contact"); await p.waitForTimeout(300); await one("copying", () => p.click('[data-machine="enter"]'));
+    await go(p, ".desk"); const b = await p.locator('[data-at="life2"]').boundingBox();
+    await p.mouse.move(b.x + 20, b.y + 20);
+    await one("picking up", async () => { await p.mouse.down(); await p.mouse.move(b.x - 60, b.y + 60, { steps: 8 }); });
+    await one("putting down", async () => { for (let i = 0; i < 12; i++) await p.mouse.move(b.x - 60 + (i % 2), b.y + 60); await p.mouse.up(); });
+    await go(p, ".hero"); await p.waitForTimeout(600); await one("the light switch", () => p.click('[data-machine="toggle"]', { position: { x: 75, y: 46 } }), 1200);
+  },
+  async "typing the name plays four keys, then it opens"(open) {
+    const p = await open({ ears: true }); await p.keyboard.type("ajay", { delay: 90 }); await p.waitForTimeout(1200);
+    const h = await p.evaluate(() => window.__heard.map((h) => h.join())); ok(h.length === 5, `heard ${h.length} sounds`); ok(new Set(h).size === 5, "two of them are the same");
+  },
+  async "a failed copy says so"(open) {
+    const p = await open({ ears: true }); await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("no")); });
+    await go(p, "#contact"); await p.click('[data-machine="enter"]'); await p.waitForTimeout(500);
+    ok((await p.textContent("#contact [aria-live]")).startsWith("Your browser said no"), "it did not say so"); ok((await p.evaluate(() => window.__heard.length)) === 1, "it should sound once");
+  },
+  async "sound can be turned off, and stays off"(open) {
+    const p = await open({ ears: true }), n = () => p.evaluate(() => window.__heard.length);
+    await p.click(".hush"); await p.waitForTimeout(400); ok((await n()) === 0, "turning it off was loud");
+    for (let i = 0; i < 2; i++) { await p.click('[data-machine="j"]'); await p.keyboard.type("aj"); await p.waitForTimeout(400); ok((await n()) === 0, "it still sounds"); ok((await p.getAttribute(".hush", "aria-pressed")) === "false", "the button does not show it"); if (!i) await p.reload({ waitUntil: "load" }); }
+    await p.click(".hush"); await p.waitForTimeout(400); ok((await n()) === 1, "turning it on should sound once");
+  },
   async "nothing pushes the page sideways"(open) {
     for (const [width, height] of [[360, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
       const p = await open({ viewport: { width, height } });
@@ -181,10 +215,16 @@ const checks = {
 
 const run = async ([name, f]) => {
   const errors = [], pages = [];
-  const open = async ({ noGL, ...o } = {}) => {
+  const open = async ({ noGL, ears, ...o } = {}) => {
     const c = await b.newContext({ viewport: { width: 1280, height: 800 }, ...o }), p = await c.newPage(); pages.push(c);
     p.setDefaultTimeout(15000);
     if (noGL) await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return t === "webgl2" ? null : g.call(this, t, ...a); }; });
+    if (ears) await p.addInitScript(() => { // one panner per sound, then the pitches and noises it is made of
+      window.__heard = []; const pan = BaseAudioContext.prototype.createStereoPanner, set = AudioParam.prototype.setValueAtTime, buf = Object.getOwnPropertyDescriptor(AudioBufferSourceNode.prototype, "buffer");
+      BaseAudioContext.prototype.createStereoPanner = function () { window.__heard.push([]); return pan.call(this); };
+      AudioParam.prototype.setValueAtTime = function (v, t) { if (v > 20) window.__heard.at(-1)?.push(Math.round(v)); return set.call(this, v, t); };
+      Object.defineProperty(AudioBufferSourceNode.prototype, "buffer", { ...buf, set(b) { window.__heard.at(-1)?.push("b" + b.length); buf.set.call(this, b); } });
+    });
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     p.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));

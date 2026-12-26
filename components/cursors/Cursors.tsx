@@ -6,6 +6,7 @@ import { useCalm, useTheme } from "@/lib/theme";
 import { Stage, layout } from "./stage";
 
 export const TOYS = ["Arrow", "Pointing hand", "Text caret", "Zoom", "Move", "Hourglass"] as const;
+const SOUND = ["tap", "select", "type", "expand", "swipe", "sand"];
 const REAL = ["arrow", "hand", "text", "zoom", "move", "wait"];
 
 /** All six toys, or just one of them (`only`). Same engine, same timing. */
@@ -63,7 +64,7 @@ export function Cursors({ only, className = "", style, play = 0 }: { only?: numb
       <canvas ref={canvas} aria-hidden />
       {toys.map((t, i) => (
         <button
-          key={t} type="button" aria-label={`Play the ${TOYS[t].toLowerCase()}`} className="toy"
+          key={t} type="button" aria-label={`Play the ${TOYS[t].toLowerCase()}`} className="toy" data-sound={SOUND[t]}
           style={{ cursor: `var(--c-${REAL[t]})`, ...(only !== undefined && { inset: 0 }) }}
           ref={(el) => { buttons.current[i] = el; }}
           onPointerEnter={(e) => { const r = rig(i); if (r && e.pointerType !== "touch") r.hover = true; }}

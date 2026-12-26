@@ -136,13 +136,30 @@ tools/            the checks, the screenshots and the 3D models
 docs/             pictures for this file
 ```
 
+## The sounds
+
+Everything you press has a sound, made by code with [Tonette](https://github.com/maybepratikk/tonette). There are no audio files. Nothing sounds on its own, on scrolling or on pointing. **Sound** at the top of the page turns it all off, and the browser remembers.
+
+| What you do | What you hear |
+| --- | --- |
+| Press A, J, A, Y, or type them | A real key, four rising notes. Finish the name and it opens |
+| Press a company | Its own sound: juice, a rush of signals, a buzzing bulb, steel balls, falling boxes, something floating up, glass beads |
+| Press one of the six cursors | One each. The hourglass is sand |
+| Type another post | Quiet typing, for as long as it types |
+| Drag something on the desk | Picked up, then put down or thrown |
+| Copy the email | A key, or a low sound if the browser refuses |
+| Flip the lights | A switch, lower for off |
+| Drag the marble | Ticks that rise as you go down the page |
+
+To tune them, run `npm run dev` and use the small button at the bottom right. **Save** there writes to the code. Our own sounds are in `lib/sounds.ts`.
+
 ## The checks
 
 ```bash
 npm run build && npm run check
 ```
 
-This opens the finished site in a real browser and behaves like a visitor. It types the name, holds a key down, works all seven machines, flips the lights, drags things off the desk and tries to lose them, and pastes the email address to see if it's right. It also checks that nothing pushes the page sideways at six screen sizes, that the page is readable with JavaScript off, and that everything holds still for people who ask their computer for less motion.
+This opens the finished site in a real browser and behaves like a visitor. It types the name, holds a key down, works all seven machines, flips the lights, drags things off the desk and tries to lose them, listens that every moment has its own sound and that scrolling has none, and pastes the email address to see if it's right. It also checks that nothing pushes the page sideways at six screen sizes, that the page is readable with JavaScript off, and that everything holds still for people who ask their computer for less motion.
 
 If something breaks it says what, in a sentence.
 

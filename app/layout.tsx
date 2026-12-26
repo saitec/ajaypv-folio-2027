@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Sound } from "@/components/Sound";
 import { site } from "@/content/site";
 import { BASE } from "@/lib/asset";
 import "./globals.css";
@@ -34,7 +35,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <style dangerouslySetInnerHTML={{ __html: `:root{${pointers}}` }} />
       </head>
-      <body>{children}</body>
+      <body>{children}<Sound /></body>
     </html>
   );
 }

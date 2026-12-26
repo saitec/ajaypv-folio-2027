@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { play } from "tonette";
 import { contact, links } from "@/content/site";
 import { Machine, type MachineHandle } from "./Machine";
 
 export function Contact() {
   const root = useRef<HTMLElement>(null), key = useRef<MachineHandle>(null);
   const [said, setSaid] = useState(contact.text);
-  const copy = () => navigator.clipboard?.writeText(links.email).then(() => setSaid(contact.done), () => setSaid(contact.failed)) ?? setSaid(contact.failed);
+  const say = (worked: boolean) => { setSaid(worked ? contact.done : contact.failed); play(worked ? "copy" : "failure"); };
+  const copy = () => navigator.clipboard?.writeText(links.email).then(() => say(true), () => say(false)) ?? say(false);
 
   useEffect(() => { // the real Enter key works too, once this is on screen and nothing else has focus
     const down = (e: KeyboardEvent) => {

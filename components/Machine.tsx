@@ -23,6 +23,7 @@ export function Machine({ name, label, className = "", style, on, eager, ref, on
   return (
     <button
       ref={root} type="button" aria-label={label} aria-pressed={on} className={`machine ${className}`} style={{ aspectRatio: `${w} / ${h}`, ...style }} data-machine={name}
+      {...SOUND[name] ?? { "data-sound": name }}
       onPointerDown={(e) => { if (e.button === 0) { act.press(); onPress?.({ x: e.clientX, y: e.clientY }); } }}
       onPointerUp={act.release} onPointerCancel={act.release}
       onPointerEnter={(e) => { if (e.pointerType !== "touch") m.current?.over(true); }} onPointerLeave={() => { m.current?.over(false); act.release(); }}
@@ -33,6 +34,9 @@ export function Machine({ name, label, className = "", style, on, eager, ref, on
     </button>
   );
 }
+
+/** A machine has the sound of its own name (lib/sounds.ts). The light switch and Enter are played by their own code: the theme animation swallows the click, and a copy can fail. */
+const SOUND: Partial<Record<MachineName, object>> = { toggle: { "data-sound": "none", "data-plays": "toggle" }, enter: { "data-sound": "none", "data-plays": "copy failure" } };
 
 const mouse = { x: 0, y: 0, here: false };
 if (typeof window !== "undefined") {

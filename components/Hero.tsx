@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { play } from "tonette";
 import { hero } from "@/content/site";
 import { useTheme } from "@/lib/theme";
 import { Machine, type MachineHandle } from "./Machine";
@@ -17,6 +18,7 @@ export function Hero() {
     if (at.current < 4 || busy.current) return;
     at.current = 0; busy.current = true;
     setTyped(true);
+    setTimeout(() => play("unlock"), 320);
     KEYS.forEach((_, k) => setTimeout(() => keys.current[k]?.tap(), 320 + k * 95));
     setTimeout(() => { busy.current = false; }, 900);
   };
@@ -37,7 +39,7 @@ export function Hero() {
       const c = e.key.toUpperCase();
       const i = KEYS[at.current]?.[1] === c ? at.current : KEYS.findIndex((k) => k[1] === c);
       if (i < 0) return;
-      keys.current[i]?.tap();
+      keys.current[i]?.tap(); play(KEYS[i][0]);
       hit(i);
     };
     addEventListener("keydown", down);

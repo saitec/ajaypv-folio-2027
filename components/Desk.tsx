@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { play } from "tonette";
 import { weekend } from "@/content/site";
 import { asset } from "@/lib/asset";
 import { Cursors } from "./cursors/Cursors";
@@ -8,7 +9,7 @@ import { Cursors } from "./cursors/Cursors";
 /** Something loose on the desk. Drag it, throw it, or move it with the arrow keys. */
 function Loose({ at, tilt = 0, className = "", label, children }: { at: string; tilt?: number; className?: string; label: string; children: ReactNode }) {
   const el = useRef<HTMLDivElement>(null);
-  const s = useRef({ x: 0, y: 0, vx: 0, vy: 0, px: 0, py: 0, t: 0, moved: 0, raf: 0 });
+  const s = useRef({ x: 0, y: 0, vx: 0, vy: 0, px: 0, py: 0, t: 0, moved: 0, side: 0, up: false, raf: 0 });
   const put = () => { const e = el.current!; e.style.translate = `${s.current.x}px ${s.current.y}px`; e.style.rotate = `${tilt + Math.max(-9, Math.min(9, s.current.vx * 5))}deg`; };
   const keep = () => { // never lose anything off the edge
     const b = el.current!.getBoundingClientRect(), d = el.current!.parentElement!.getBoundingClientRect(), c = s.current;
@@ -29,19 +30,22 @@ function Loose({ at, tilt = 0, className = "", label, children }: { at: string; 
       onPointerDown={(e) => {
         if (e.button) return;
         const c = s.current, id = e.pointerId; cancelAnimationFrame(c.raf);
-        Object.assign(c, { px: e.clientX, py: e.clientY, t: e.timeStamp, vx: 0, vy: 0, moved: 0 });
+        Object.assign(c, { px: e.clientX, py: e.clientY, t: e.timeStamp, vx: 0, vy: 0, moved: 0, side: 0, up: false });
         el.current!.style.zIndex = String(++top);
         // listen on the window: a fast hand leaves the item behind before the next move arrives
         const move = (m: PointerEvent) => {
           if (m.pointerId !== id) return;
           const dx = m.clientX - c.px, dy = m.clientY - c.py, dt = Math.max(1, m.timeStamp - c.t);
-          c.moved += Math.hypot(dx, dy);
+          c.moved += Math.hypot(dx, dy); c.side += dx;
+          // a finger going up or down may only be scrolling, and scrolling is silent
+          if (!c.up && (m.pointerType === "touch" ? Math.abs(c.side) > 8 : c.moved > 4)) { c.up = true; play("lift"); }
           c.x += dx; c.y += dy; c.vx = c.vx * 0.6 + (dx / dt) * 0.4; c.vy = c.vy * 0.6 + (dy / dt) * 0.4;
           c.px = m.clientX; c.py = m.clientY; c.t = m.timeStamp; put();
         };
         const up = (m: PointerEvent) => {
           if (m.pointerId !== id) return;
           removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+          if (c.up && m.type === "pointerup") play(Math.hypot(c.vx, c.vy) > 0.7 ? "swipe" : "drop"); // thrown, or put down
           if (matchMedia("(prefers-reduced-motion: reduce)").matches) c.vx = c.vy = 0;
           glide();
         };
@@ -51,7 +55,7 @@ function Loose({ at, tilt = 0, className = "", label, children }: { at: string; 
       onKeyDown={(e) => {
         const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
         if (!d || e.target !== el.current) return;
-        e.preventDefault(); s.current.x += d[0]; s.current.y += d[1]; keep(); put();
+        e.preventDefault(); s.current.x += d[0]; s.current.y += d[1]; keep(); put(); if (!e.repeat) play("step");
       }}
     >{children}</div>
   );

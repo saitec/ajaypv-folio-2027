@@ -3,6 +3,7 @@
 | What | Where | From |
 | --- | --- | --- |
 | The six see-through cursors: photos, shaders, motion | `components/cursors/`, `public/craft/cursors/`, `public/cur/`, `app/icon.png` | [ozzyx.xyz](https://ozzyx.xyz). The source was supplied for this site. No licence file came with it, so check with ozzyx before reusing it anywhere else. |
+| The sounds | `tonette` on npm, `lib/sounds.ts` | MIT, [maybepratikk/tonette](https://github.com/maybepratikk/tonette) |
 | Archivo | `app/fonts/` | SIL Open Font License, text in `app/fonts/OFL.txt` |
 | Inter Tight | `tools/oven/inter-tight.woff2`, the letters on the keys | SIL Open Font License, text in `tools/oven/OFL.txt` |
 | The way the machines are built and baked | `tools/oven/shop.py` and the white and black trick in `tools/oven/bake.py` | MIT, text in `tools/oven/LICENSE`. Shreyas Karanth's portfolio, [saitec/hk-s-porftolio](https://github.com/saitec/hk-s-porftolio) |

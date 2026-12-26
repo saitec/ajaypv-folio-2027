@@ -21,6 +21,7 @@ node tools/shots.mjs phone dark .hero
 - A machine: `components/Machine.tsx` loads the pictures, draws them on one canvas and tells the rig about the pointer, the scroll and the theme. `components/rigs.ts` is how each one moves. Pictures are in `public/toys/`, their sizes and positions in `lib/toys.json` (written by the oven, never by hand).
 - The page turning a shade greyer at each company: `components/Work.tsx` sets `data-room` on `<html>`.
 - The scroll marker: `components/Marble.tsx`, a marble in a glass tube. It replaces the browser's own scrollbar. Its colour follows `data-room`, in `globals.css`.
+- Sounds: `lib/sounds.ts` has ours, the rest are Tonette's. A machine plays the sound with its own name. Buttons sound by themselves; `play()` is only for what Tonette can't see: typed keys, dragging, copying, the theme.
 - The six cursors: `components/cursors/`. `Cursors.tsx` puts one or all of them on the page.
 - Baking machines: `tools/oven/` (`toys.py` is the designs, `bake.py --draft <name>` a quick look).
 
@@ -40,3 +41,22 @@ node tools/shots.mjs phone dark .hero
 9. Every new machine needs a keyboard way to use it and must hold still for people who ask for less motion.
 10. A baked picture has room round it for its shadow and light (the `margin` in `bake.py`). `frame()` gives the size with that room, so a machine's box is bigger than it looks.
 11. `World.time` stands still and `calm` is true when somebody asks for less motion. A rig must return early then, and the lamps may still fade.
+12. One press, one sound. Silent on load, on scrolling, on pointing, and when a machine shows itself off. A new thing to press gets its own sound, and the check "each moment has its own sound" must cover it.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

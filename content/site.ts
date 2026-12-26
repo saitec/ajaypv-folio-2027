@@ -145,5 +145,8 @@ export const contact = {
   failed: "Your browser said no. Here it is to copy by hand.",
 };
 
+/** The button that mutes the page. */
+export const sound = "Sound";
+
 /** The page for a wrong address. */
 export const lost = { title: "404", text: "Nothing here. It must have rolled off somewhere.", back: "Back to the start" };

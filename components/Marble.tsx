@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type PointerEvent } from "react";
+import { play } from "tonette";
 import { asset } from "@/lib/asset";
 import { toys } from "@/lib/machines";
 
@@ -11,7 +12,7 @@ const pic = (name: string, l: { w: number; h: number }) => [name, `${name}-glow`
 ));
 
 export function Marble() {
-  const root = useRef<HTMLDivElement>(null), ball = useRef<HTMLDivElement>(null), held = useRef(false);
+  const root = useRef<HTMLDivElement>(null), ball = useRef<HTMLDivElement>(null), held = useRef(false), notch = useRef(-1);
 
   useEffect(() => {
     const html = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -35,7 +36,9 @@ export function Marble() {
 
   const go = (e: PointerEvent) => {
     const b = root.current!.getBoundingClientRect(), end = b.height * (15 / 420); // half a marble at each end
-    scrollTo({ top: ((e.clientY - b.top - end) / (b.height - end * 2)) * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" });
+    const to = Math.min(1, Math.max(0, (e.clientY - b.top - end) / (b.height - end * 2))), n = Math.round(to * 20);
+    if (n !== notch.current) { notch.current = n; play("tick", { transpose: n / 2 - 5 }); } // only by hand: scrolling is silent
+    scrollTo({ top: to * (document.documentElement.scrollHeight - innerHeight), behavior: "instant" });
   };
   return (
     <div
