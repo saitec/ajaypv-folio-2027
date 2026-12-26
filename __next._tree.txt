@@ -1,4 +1,4 @@
-:HL["/ajaypv-folio-2027/_next/static/chunks/3l8pepkp0k7zw.css","style"]
+:HL["/ajaypv-folio-2027/_next/static/chunks/0kj3h9rer-f7d.css","style"]
 :HL["/ajaypv-folio-2027/_next/static/media/archivo-s.p.0-z-a293ng6w6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"bL5OzYQwdPseUyw9GeG-L","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"DPWV59vAT8m_x6hNfH4X8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
