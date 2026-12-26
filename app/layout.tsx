@@ -7,12 +7,15 @@ import "./globals.css";
 
 const face = localFont({ src: "./fonts/archivo.woff2", variable: "--face", weight: "400 900", display: "swap", declarations: [{ prop: "font-stretch", value: "100% 125%" }] });
 
+// Before ajaypv.com moves, the share picture has to come from wherever the site is for now
+const home = process.env.NEXT_PUBLIC_URL || site.url;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(home),
   title: site.title,
   description: site.description,
-  openGraph: { title: site.title, description: site.description, url: site.url, type: "website", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Four see-through keyboard keys that spell Ajay" }] },
-  twitter: { card: "summary_large_image", creator: "@ajaypv4", images: ["/og.jpg"] },
+  openGraph: { title: site.title, description: site.description, url: home, type: "website", images: [{ url: `${home}/og.jpg`, width: 1200, height: 630, alt: "Four see-through keyboard keys that spell Ajay" }] },
+  twitter: { card: "summary_large_image", creator: "@ajaypv4", images: [`${home}/og.jpg`] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 

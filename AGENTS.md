@@ -24,6 +24,9 @@ node tools/shots.mjs phone dark .hero
 - The six cursors: `components/cursors/`. `Cursors.tsx` puts one or all of them on the page.
 - Baking machines: `tools/oven/` (`toys.py` is the designs, `bake.py --draft <name>` a quick look). Loose parts: `tools/parts/`.
 
+- Going live: `.github/workflows/deploy.yml` runs the checks, then `tools/deploy.sh` (puts `out/` on `gh-pages`) and `tools/verify-live.mjs` (compares every live file). Don't edit `gh-pages` by hand.
+- After a visible change: `node tools/pictures.mjs` retakes the README's pictures, `docs/gallery.md`, the moving picture and the share picture. Look at them before you commit.
+
 ## Rules
 
 1. **Never invent anything about Ajay.** No made-up posts, numbers, quotes or dates. Posts are copied word for word and linked.

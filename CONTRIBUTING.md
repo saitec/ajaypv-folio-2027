@@ -12,6 +12,18 @@ npm run dev
 
 Open http://localhost:3000. Edit, save, and the page updates.
 
+## The smallest job: fix a sentence
+
+You don't need any of the above. Open `content/site.ts` on GitHub, press the pencil, change the words, and open a pull request.
+
+## What gets a yes
+
+A wrong fact put right, with its link. A new machine that does something real. Something that makes it work better on an old phone.
+
+## What gets a no
+
+Anything about Ajay without a source. Coloured backgrounds. Gears. Trackers or cookies.
+
 ## Common jobs
 
 **Change some words.** Open `content/site.ts`, change them, save.

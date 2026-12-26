@@ -2,11 +2,11 @@
 
 The personal site of Ajay PV, co-founder of ShopOS and Sloosh.
 
-Every company Ajay has worked on is a small see-through machine you can press, push or slide. Each one is the company's real logo, opened up. Sloosh is full of something yellow, and it slops about. ShopOS is a black star with seven wires running to one white arrow. Spuddish is a potato that lights a bulb.
+Seven of the companies Ajay has worked on are small see-through machines you can press, push or slide. Each one is the company's real logo, opened up. Sloosh is full of something yellow, and it slops about. ShopOS is a black star with seven wires running to one white arrow. Spuddish is a potato that lights a bulb.
 
 The page itself is only white, grey and black. All the colour comes from the machines, and each machine is in its company's own colour: yellow for Sloosh, black and white for ShopOS, purple for Polygon, yellow and blue for Flipkart, red for Scapic, blue for Cisco.
 
-![The top of the page: four see-through keys that spell AJAY](docs/hero-light.jpg)
+![Typing Ajay's name on the see-through keys, then turning the lights off](docs/tour.gif)
 
 ## What's on the page
 
@@ -41,6 +41,8 @@ The switch at the top right turns the lights off. It's a machine too. Every key 
 | Polygon, at night | On a phone |
 | --- | --- |
 | ![The Polygon logo as a purple track with steel balls in it](docs/polygon-dark.jpg) | ![The top of the page on a phone](docs/phone.jpg) |
+
+There's a picture of every part, in light, dark and on a phone, in [the gallery](docs/gallery.md).
 
 ## Run it
 
@@ -162,10 +164,11 @@ npm install --no-save playwright && npx playwright install chromium
 
 The site is plain files, so it can live anywhere. This repo is set up for GitHub Pages.
 
-1. In the repo on GitHub, open Settings, then Pages, and set the source to **GitHub Actions**.
-2. Push to `main`.
+Push to `main`. That's all. GitHub builds the site, runs every check, and puts it on a branch called `gh-pages` only if they all pass. Then it downloads every file from the live address and compares it with what was built.
 
-GitHub builds it, runs every check, and only puts it live if they all pass. After that, every push to `main` does the same.
+The first push usually switches Pages on by itself, if the repo is public. If the address doesn't answer after ten minutes, open Settings, then Pages, choose **Deploy from a branch**, and pick `gh-pages` and `/ (root)`. Then run the job again from the Actions tab.
+
+**If a bad version gets out:** find the commit on GitHub, press Revert, and merge it. The old version is back in a few minutes.
 
 ### Moving ajaypv.com here
 

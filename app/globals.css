@@ -203,3 +203,11 @@ footer { grid-column: 1 / -1; padding-top: 14vh; display: flex; flex-wrap: wrap;
 
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A wrong address */
+.lost { min-height: 100svh; padding: 8vh var(--edge); display: grid; align-content: center; justify-items: start; gap: 14px; overflow: clip; position: relative; }
+.lost h1 { font-size: clamp(120px, 27vw, 46vh); line-height: .8; margin: 0 0 24px; color: var(--ink); }
+.lost .machine { position: absolute; right: 0; top: 50%; width: min(54vw, 92vh); height: auto; translate: 0 -50%; }
+.lost p, .lost a { position: relative; z-index: 2; }
+.lost a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .lost { grid-template-columns: 100%; } .lost h1 { font-size: 40vw; } .lost .machine { position: relative; right: auto; top: auto; width: 100%; translate: none; } }
