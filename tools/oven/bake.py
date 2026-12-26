@@ -17,7 +17,7 @@ ROOT = HERE.parents[1]; DRAFT = '--draft' in sys.argv
 OUT = pathlib.Path(os.environ['OUT']) if 'OUT' in os.environ else HERE / 'out' if DRAFT else ROOT / 'public/toys'; OUT.mkdir(parents=True, exist_ok=True)
 MAP = OUT / 'toys.json' if DRAFT or 'OUT' in os.environ else ROOT / 'lib/toys.json'
 only = [a for a in sys.argv[1:] if not a.startswith('-')]
-SAMPLES, SCALE = (14, 1.0) if DRAFT else (24, 2.4)
+SAMPLES, SCALE = (14, 1.0) if DRAFT else (18, 1.75)
 if "--big" in sys.argv: SAMPLES, SCALE = 20, 2.0
 WHITE = np.array([1., 1., 1.])
 lin = lambda v: np.where(v <= .04045, v / 12.92, ((np.maximum(v, 0) + .055) / 1.055) ** 2.4)
@@ -38,6 +38,7 @@ def frame(w, h, build, page, samples, shadow=True):
 _blank = {}
 def tidy(ink, a, margin, name, q, scale=SCALE):
     y, x = np.mgrid[0:a.shape[0], 0:a.shape[1]]; k = np.clip(np.minimum.reduce([x, y, a.shape[1] - 1 - x, a.shape[0] - 1 - y]) / (margin * scale * .7), 0, 1); k = k * k * (3 - 2 * k)
+    f = np.clip((a - .012) / .05, 0, 1); k = k * f * f * (3 - 2 * f)  # a trace of light far from the thing would show as a box
     a = a * k; ink = ink * k[..., None]; rgb = np.where(a[..., None] > 0, ink / np.maximum(a, 1e-4)[..., None], 0)
     Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + .5).astype('uint8'), 'RGBA').save(OUT / f'{name}.webp', quality=q, method=6, alpha_quality=90)
 

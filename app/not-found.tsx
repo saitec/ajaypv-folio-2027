@@ -5,7 +5,7 @@ import { asset } from "@/lib/asset";
 export default function NotFound() {
   return (
     <main className="lost">
-      <h1 className="name">{lost.title}</h1>
+      <h1>{lost.title}</h1>
       <Machine name="polygon" label="Roll the balls about" />
       <p>{lost.text}</p>
       <a href={asset("/")}>{lost.back}</a>

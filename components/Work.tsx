@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { work, type Work as Item } from "@/content/site";
 import { Machine } from "./Machine";
 
-/** Each company is a room. Walk in and the page goes a shade greyer, and at night its sign comes on. The colour is left to the machine. */
+/** Each company is a chapter: a hairline, a thin name, a few words and the machine. The marble takes its colour. */
 export function Work() {
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -24,21 +24,26 @@ export function Work() {
     root.current!.querySelectorAll(".piece").forEach((s) => o.observe(s));
     return () => { o.disconnect(); delete html.dataset.room; };
   }, []);
-  return <div id="work" className="work" ref={root}>{work.map((w) => <Piece key={w.id} w={w} />)}</div>;
+  return <div id="work" className="work" ref={root}>{work.map((w, i) => <Piece key={w.id} w={w} n={i + 1} />)}</div>;
 }
 
-function Piece({ w }: { w: Item }) {
+function Piece({ w, n }: { w: Item; n: number }) {
   return (
-    <section id={w.id} className="piece" data-at={w.id} style={{ "--wide": w.wide } as CSSProperties}>
-      {/* Two of the logos already say the name, so there the machine is the headline */}
-      <h2 className={w.id === "sloosh" || w.id === "cisco" ? "sr" : "name"}>{w.name}</h2>
-      <Machine name={w.machine} label={`${w.name}. ${w.how}`} />
+    <section id={w.id} className="piece" data-at={w.id}>
+      <div className="title">
+        <p className="num">{n}</p>
+        <h2>{w.name}</h2>
+        <p className="role">{w.role}</p>
+      </div>
       <div className="words">
-        <p className="role">{w.role}, {w.when.replace(/^B/, "b")}</p>
         <p>{w.text}</p>
-        <p className="how">{w.how}</p>
+        <dl>
+          <div><dt>when</dt><dd>{w.when}</dd></div>
+          <div className="how"><dt>try it</dt><dd>{w.how}</dd></div>
+        </dl>
         {w.link && <a className="go" href={w.link.href}>{w.link.label}</a>}
       </div>
+      <Machine name={w.machine} label={`${w.name}. ${w.how}`} />
     </section>
   );
 }

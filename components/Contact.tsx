@@ -23,7 +23,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact" ref={root}>
-      <h2 className="name">{contact.title}</h2>
+      <h2>{contact.title}</h2>
       <Machine ref={key} name="enter" label="Copy my email address" onPress={copy} />
       <div className="words">
         <p aria-live="polite">{said}</p>

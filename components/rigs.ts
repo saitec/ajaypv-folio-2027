@@ -30,14 +30,35 @@ class Lamp {
   level(w: World) { return this.day + (this.night - this.day) * w.dark + this.flare * (0.55 + 0.35 * w.dark); }
 }
 
-/** A keycap over a real switch. */
+/** A letter on two steel rods. Press it and it lands on its two springs. */
 function key(): Rig {
-  const down = new Spring(0, 1500, 46), lamp = new Lamp(0, 0.8, 1.1);
+  const down = new Spring(0, 900, 30), lamp = new Lamp(0, 0.8, 1.1);
   return {
-    step(dt, w) { down.to = w.held ? 1 : w.over && !w.calm ? 0.12 : 0; if (w.calm) { down.set(down.to); } const a = down.step(dt), b = lamp.step(dt); return a || b; },
+    step(dt, w) { down.to = w.held ? 1 : w.over && !w.calm ? 0.16 : 0; if (w.calm) { down.set(down.to); } const a = down.step(dt), b = lamp.step(dt); return a || b; },
     press() { lamp.flare = 1; },
-    draw({ mix }, w) { const k = clamp(down.x, -0.1, 1.1); mix("up", "down", clamp(k), 1 - 0.045 * k, lamp.level(w)); },
+    draw({ put }, w) {
+      const k = clamp(down.x, -0.3, 1.25), y = 5 - 20 * k, foot = -47 + y, len = max(6, foot + 80), light = lamp.level(w);
+      put("body", 0, 0, { light: light * 0.5 });
+      for (const x of [-44, 44]) put("spring", x, foot - len / 2, { turn: PI / 2, sx: len / 60 });
+      put("sign", 0, y, { light: light * 0.7 });
+    },
     p: () => down.x,
+  };
+}
+
+/** The Enter key: the same, lying on its side. */
+function enter(): Rig {
+  const { at, push } = toys.enter.info, go = new Spring(0, 700, 22), lamp = new Lamp(0, 0.8, 1.1);
+  return {
+    step(dt, w) { go.to = w.held ? 1 : w.over && !w.calm ? 0.16 : 0; if (w.calm) go.set(go.to); const a = go.step(dt), b = lamp.step(dt); return a || b; },
+    press() { lamp.flare = 1; },
+    draw({ put }, w) {
+      const x = at + 24 * clamp(go.x, -0.3, 1.25), from = x + push, len = max(6, 173 - from), light = lamp.level(w);
+      put("body", 0, 0, { light: light * 0.5 });
+      for (const y of [-26, 26]) put("spring", from + len / 2, y, { sx: len / 60 });
+      put("sign", x, 0, { light: light * 0.7 });
+    },
+    p: () => go.x,
   };
 }
 
@@ -142,8 +163,8 @@ function polygon(): Rig {
       for (let z = 0; z < n; z++) {
         for (let i = 0; i < N; i++) { const k = seg(s[i]), l = at[k] - at[k - 1]; v[i] += (((way[k][0] - way[k - 1][0]) * gx + (way[k][1] - way[k - 1][1]) * gy) / l - v[i] * 0.55) * q; s[i] += v[i] * q; }
         for (let i = 0; i < N - 1; i++) { const o = gap - (s[i + 1] - s[i]); if (o > 0) { s[i] -= o / 2; s[i + 1] += o / 2; const d = v[i] - v[i + 1]; if (d > 0) { const c = d * 0.94; v[i] -= c; v[i + 1] += c; } } }
-        for (let i = 0; i < N; i++) if (s[i] < r + i * gap) { s[i] = r + i * gap; if (v[i] < 0) v[i] *= -0.35; }
-        for (let i = N; i--;) { const e = L - r - (N - 1 - i) * gap; if (s[i] > e) { s[i] = e; if (v[i] > 0) v[i] *= -0.35; } }
+        for (let i = 0; i < N; i++) if (s[i] < r + 5 + i * gap) { s[i] = r + 5 + i * gap; if (v[i] < 0) v[i] *= -0.35; }
+        for (let i = N; i--;) { const e = L - r - 5 - (N - 1 - i) * gap; if (s[i] > e) { s[i] = e; if (v[i] > 0) v[i] *= -0.35; } }
       }
       return true;
     },
@@ -217,4 +238,4 @@ function cisco(): Rig {
   };
 }
 
-export const rigs: Record<MachineName, () => Rig> = { a1: key, j: key, a2: key, y: key, enter: key, toggle, sloosh, shopos, spuddish, polygon, flipkart, scapic, cisco };
+export const rigs: Record<MachineName, () => Rig> = { a1: key, j: key, a2: key, y: key, enter, toggle, sloosh, shopos, spuddish, polygon, flipkart, scapic, cisco };

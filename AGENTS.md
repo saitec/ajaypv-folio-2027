@@ -19,7 +19,7 @@ node tools/shots.mjs phone dark .hero
 - Words: `content/site.ts`. All of them.
 - Looks: `app/globals.css`. One file.
 - A machine: `components/Machine.tsx` loads the pictures, draws them on one canvas and tells the rig about the pointer, the scroll and the theme. `components/rigs.ts` is how each one moves. Pictures are in `public/toys/`, their sizes and positions in `lib/toys.json` (written by the oven, never by hand).
-- The page turning a shade greyer at each company: `components/Work.tsx` sets `data-room` on `<html>`.
+- Which company is on screen: `components/Work.tsx` sets `data-room` on `<html>`, and the marble takes its colour.
 - The scroll marker: `components/Marble.tsx`, a marble in a glass tube. It replaces the browser's own scrollbar. Its colour follows `data-room`, in `globals.css`.
 - Sounds: `lib/sounds.ts` has ours, the rest are Tonette's. A machine plays the sound with its own name. Buttons sound by themselves; `play()` is only for what Tonette can't see: typed keys, dragging, copying, the theme.
 - The six cursors: `components/cursors/`. `Cursors.tsx` puts one or all of them on the page.
@@ -32,9 +32,9 @@ node tools/shots.mjs phone dark .hero
 
 1. **Never invent anything about Ajay.** No made-up posts, numbers, quotes or dates. Posts are copied word for word and linked.
 2. Keep the original cursor motion, timing, sizes and colours. `gl.ts`, `math.ts`, `rigs.ts` and `sand.ts` are untouched. In `shaders.ts` only the lines about `uDark` were added, and they do nothing by day.
-3. No gears, no flat filled shapes, nothing empty. Each machine is the real logo with one thing in it that really works. Thick rounded walls, thin floor, steel and copper parts, a coloured shadow. Next to the six cursors it must not look like the cheap one.
+3. No gears, no flat filled shapes, nothing empty. Dark walls, a pale floor, and parts you can read from across the room: white blocks, steel rods, real springs, screws. Each machine is the real logo with one thing in it that really works. Thick rounded walls, thin floor, steel and copper parts, a coloured shadow. Next to the six cursors it must not look like the cheap one.
 4. Nothing floats about behind the words. There used to be loose screws and springs, and they looked bad.
-5. Company colours only, from the real logos. No pink on ShopOS. The page itself is only white, grey or black, and so are the words.
+5. Company colours only, from the real logos. No pink on ShopOS. The page itself is only paper white or black, and so are the words. One typeface, Inter Tight: headings at 250, lowercase, words at 350, and hairlines between sections.
 6. Light is the default, whatever the computer prefers.
 7. Every file path in code goes through `asset()` so the site works from a sub-folder.
 8. Plain words. No long dashes. If you would not say it out loud, rewrite it.

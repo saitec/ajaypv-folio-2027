@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { play } from "tonette";
-import { hero } from "@/content/site";
+import { hero, work } from "@/content/site";
 import { useTheme } from "@/lib/theme";
 import { Machine, type MachineHandle } from "./Machine";
 
@@ -48,14 +48,22 @@ export function Hero() {
 
   return (
     <section className="hero">
-      <h1><span className="sr">Ajay PV. </span>{hero.line}</h1>
+      <div className="who">
+        <h1>{hero.name}</h1>
+        <p>{hero.line}</p>
+        <p>{hero.now} <a href="#shopos">ShopOS</a> and <a href="#sloosh">Sloosh</a>.</p>
+        <p className="hint" aria-live="polite">{typed ? hero.typed : hero.hint}</p>
+      </div>
+      <ul className="icons">
+        {work.map((w) => (
+          <li key={w.id} data-for={w.id}><Machine name={w.machine} className="icon" eager label={`Play with ${w.name}`} /><a href={`#${w.id}`}>{w.name}</a></li>
+        ))}
+      </ul>
       <div className="keys" role="group" aria-label="Four keys that spell Ajay">
         {KEYS.map(([name, letter], i) => (
           <Machine key={name} ref={(h) => { keys.current[i] = h; }} name={name} eager label={`Press ${letter}`} onPress={() => hit(i)} />
         ))}
       </div>
-      <p className="now">{hero.now}</p>
-      <p className="hint" aria-live="polite">{typed ? hero.typed : hero.hint}</p>
     </section>
   );
 }

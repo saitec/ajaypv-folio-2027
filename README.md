@@ -213,4 +213,4 @@ Keep the old site until the new one answers at the address.
 
 ## Thanks
 
-The six transparent cursors are by [ozzyx](https://ozzyx.xyz). The typeface is Archivo. The full list of what came from where is in [THIRD-PARTY.md](THIRD-PARTY.md).
+The six transparent cursors are by [ozzyx](https://ozzyx.xyz). The typeface is Inter Tight. The full list of what came from where is in [THIRD-PARTY.md](THIRD-PARTY.md).

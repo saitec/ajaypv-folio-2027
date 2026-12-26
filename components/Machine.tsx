@@ -108,7 +108,7 @@ function run(name: MachineName, canvas: HTMLCanvasElement, root: HTMLElement) {
   const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); near.disconnect(); } }, { rootMargin: "900px" }); near.observe(root);
   const view = new IntersectionObserver(([e]) => {
     seen = e.isIntersecting; top = NaN; wake();
-    if (e.intersectionRatio > 0.6 && !shown && !w.calm && name !== "toggle" && name.length > 3) { shown = true; later(() => { if (!w.held && !w.over) act.tap(); }, 700); } // it shows what it does, once
+    if (e.intersectionRatio > 0.6 && !shown && !w.calm && name !== "toggle" && name.length > 3 && !root.classList.contains("icon")) { shown = true; later(() => { if (!w.held && !w.over) act.tap(); }, 700); } // it shows what it does, once
   }, { threshold: [0, 0.65] }); view.observe(root);
   const theme = new MutationObserver(() => { light(); wake(); }); theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const still = () => { w.calm = calm.matches; wake(); }; calm.addEventListener("change", still);

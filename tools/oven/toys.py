@@ -31,6 +31,13 @@ def smooth(pts, n=16):
 def wire(pts, m, r=3, z=11): return tube('wire', [(*p[:2], p[2] if len(p) > 2 else z) for p in smooth(pts)], r, m)
 def plug(x, y, a, l=16, r=7, z=11, m=None):
     c, s = math.cos(a) * l / 2, math.sin(a) * l / 2; return rod(x - c, y - s, x + c, y + s, z, r, m or white())
+def cap(x, y, a=0, w=9, h=22, z=5, top=13):
+    """The white moulded block a rod ends in. a: which way the rod goes"""
+    c, s_ = math.cos(a), math.sin(a); q = np.array(rrect(w, h, 3)) @ np.array([[c, s_], [-s_, c]]); return loft('block', q, [(0, 0), (0, top - 2.4)] + arc(0, top - 2.4, 2.4, top, 'v', 5), white(), (x, y), z)
+def rail_(x0, y0, x1, y1, r=2.6, z=12, w=9, h=22, spring=None, turns=9, cr=7, cw=1.3):
+    """A steel rod between two white blocks, and a real spring on part of it: spring=(from, to), 0 to 1"""
+    a = math.atan2(y1 - y0, x1 - x0); rod(x0, y0, x1, y1, z, r, steel()); cap(x0, y0, a, w, h); cap(x1, y1, a, w, h)
+    if spring: g = lambda t: (x0 + (x1 - x0) * t, y0 + (y1 - y0) * t); coil(*g(spring[0]), *g(spring[1]), z, cr, turns, cw, steel())
 def pts(a, d=1): return [[round(float(v), d) for v in p] for p in a]
 
 # ------------------------------------------------------------ Sloosh: their own lettering, full of something yellow that sloshes
@@ -48,11 +55,11 @@ def fizz(q, seed):
 def sloosh(full):
     def build():
         for n, l in enumerate(letters):
-            shell(l, .42, 'sun', .9, 44, 4, step=.3)
+            shell(l, .40, 'clear', .5, 42, 4, step=.3)
             if full:
                 for q in parts(soften(l.buffer(-10.5), 1.5, 1.5)):
                     if q.area > 60:
-                        dome(q, 30, plastic('juice', .5), z=4.4, r=17, step=.3)
+                        dome(q, 30, plastic('juice', .8), z=4.4, r=17, step=.3)
                         for x, y, k in fizz(q, n): ball(k, plastic('clear', 3., bump=False), (x, y), 31)
         for w in whites: dome(w.buffer(2), 16, mat('sclera', Base_Color=(.90, .90, .89), Roughness=.25, Subsurface_Weight=.2, Subsurface_Scale=.05), z=0, r=20)
         ring_ = rims.difference(unary_union([w.buffer(-.6) for w in whites])); dome(ring_, 32, plastic('sun', .16), r=4.6, step=.3)
@@ -71,17 +78,22 @@ for i, deg in enumerate((90, 45, 0, -45, 225, 180, 135)):
     a = math.radians(deg); u, v = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)]); c0 = np.array(f.pt(100, 91)); far = 178 if deg % 90 == 0 else 184
     if deg in (-45, 225): far = 176
     tip = c0 + u * far; w = 6 if i % 2 else -6; bow = 5 if deg == -45 else -5 if deg == 225 else 0
-    cables.append(smooth([tip, tip - u * 34, c0 + u * far * .58 + v * w + v * bow, c0 + u * far * .34 - v * w * .6 + v * bow, np.array(hub) + u * 24], 12))
+    cables.append(np.array([tip + (np.array(hub) + u * 24 - tip) * t for t in np.linspace(0, 1, 24)]))
 def shopos():
-    shell(star, .42, 'ink', .13, 38, 5, step=.35)
+    shell(star, .42, 'ink', .40, 38, 4, step=.35); h = np.array(hub)
     for c in cables:
-        tube('cable', [(*p, 12 + 5 * math.sin(math.pi * i / len(c))) for i, p in enumerate(c)], 4.2, white())
-        d = c[1] - c[0]; a = math.atan2(d[1], d[0]); plug(*(c[0] + d / np.linalg.norm(d) * 5), a, 20, 9.5, 12, steel()); plug(*(c[0] + d / np.linalg.norm(d) * 19), a, 9, 7.4, 12, black())
-    loft('hub', disc(31, 96), [(0, 0), (0, 14)] + arc(0, 14, 4, 20, 'v') , white(), hub, 5); loft('cap', disc(20, 96), [(0, 0), (0, 5)] + arc(0, 5, 2, 7, 'v', 4) + [(5, 7), (6, 5.5)], steel(True), hub, 25)
+        tip, end = c[0], c[-1]; u = (tip - h) / np.linalg.norm(tip - h); a = math.atan2(u[1], u[0]); far = np.linalg.norm(tip - h)
+        rod(*(h + u * 24), *(h + u * (far - 22)), 13, 2.6, steel()); coil(*(h + u * 62), *(h + u * (far - 34)), 13, 8, 9, 1.5, steel())
+        cap(*(h + u * 56), a, 13, 25, 5, 18); cap(*(h + u * (far - 27)), a, 11, 27, 5, 16); screw(*(h + u * (far - 6)), 7, 5)
+    loft('hub', disc(33, 96), [(0, 0), (0, 14)] + arc(0, 14, 4, 20, 'v') , white(), hub, 5); loft('cap', disc(22, 96), [(0, 0), (0, 5)] + arc(0, 5, 2, 7, 'v', 4) + [(5, 7), (6, 5.5)], steel(True), hub, 25)
 bake('shopos', 'body', 440, 470, shopos, 60, glow=True)
 ac = arrow.centroid
+def tips_of(q):
+    """Just inside the three far corners of the arrow"""
+    c = np.array(q.exterior.coords); top = c[c[:, 1].argmax()]; l = c[(c[:, 0] + c[:, 1]).argmin()]; r = c[(-c[:, 0] + c[:, 1]).argmin()]
+    return [(top[0], top[1] - 40), (l[0] + 25, l[1] + 23), (r[0] - 25, r[1] + 23)]
 def point():
-    q = aff.translate(arrow, -ac.x, -ac.y); shell(q, .36, 'clear', .5, 34, 5); dome(q.buffer(-13), 9, lamp(5, (1, .95, .88)), z=5, r=4); puff(soften(q.buffer(-18), 5, 3), [(0, 0), (.4, 8)] + arc(.4, 8, 3, 12, 'v', 6), brushed(), (0, 0), 12, .3)
+    q = aff.translate(arrow, -ac.x, -ac.y); shell(q, .36, 'clear', .5, 34, 5); dome(soften(q.buffer(-25), 5, 3), 15, lamp(5, (1, .95, .88), (.70, .69, .67)), z=5, r=6); [screw(*c, 7, 5) for c in tips_of(q)]; screw(0, -4, 9, 19)
 bake('shopos', 'arrow', 216, 216, point, 50, glow=True)
 bake('shopos', 'spark', 12, 12, lambda: ball(4.6, lamp(9, (1, .96, .88)), z=17), 34, only_glow=True)
 note('shopos', cables=[pts(c[::-1]) for c in cables], arrow=[ac.x, ac.y], hub=hub)
@@ -92,8 +104,8 @@ bits = [q for q in parts(P.difference(big.buffer(.8))) if q.area > 200]; legs = 
 spud = biggest(soften(unary_union([big] + [q.buffer(3) for q in legs]), 7, 6)); eyes = [g(.375, .605), g(.635, .605)]; mouth = g(.505, .53); bulb = g(.505, .295)
 zinc, copper_ = g(.765, .29), g(.245, .29)
 def potato():
-    shell(spud, .56, 'spud', .32, 46, 6, step=.4); p = plastic('spud', .62)
-    for (x, y), r in ((g(.70, .86), 9), (g(.755, .80), 6), (g(.27, .70), 6), (g(.30, .80), 4), (g(.80, .50), 5)): loft('dimple', disc(r, 48), [(0, 0), (0, 5)] + arc(0, 5, 2, 8, 'v') + arc(2, 8, r * .5, 2, 'h'), p, (x, y), 5.5)
+    shell(spud, .60, 'spud', .41, 46, 5, step=.4); [screw(*g(*q), 9, 5) for q in ((.5, .915), (.17, .56), (.835, .56))]; p = plastic('spud', .62)
+    for (x, y), r in ((g(.70, .84), 9), (g(.76, .78), 6), (g(.27, .72), 6), (g(.30, .80), 4)): loft('dimple', disc(r, 48), [(0, 0), (0, 5)] + arc(0, 5, 2, 8, 'v') + arc(2, 8, r * .5, 2, 'h'), p, (x, y), 5.5)
     for e in eyes: ball(13, black(), e, 12)
     for e in eyes: ball(3.4, white(), (e[0] - 4, e[1] + 5), 24)
     tube('smile', [(mouth[0] + 15 * math.cos(t), mouth[1] + 13 * math.sin(t), 16) for t in np.linspace(math.pi * 1.06, math.pi * 1.94, 24)], 3.1, black())
@@ -126,7 +138,13 @@ def rounded(p, r):
     return np.array(out + [p[-1]])
 way = rounded(way, 22)
 def track():
-    shell(ribbon, .40, 'violet', .34, 40, 5, step=.3)
+    shell(ribbon, .42, 'violet', .56, 40, 4, step=.3); line = LineString(way)
+    for d in (-6.5, 6.5):
+        q = line.parallel_offset(abs(d), 'left' if d > 0 else 'right', join_style=1); tube('wire', [(x, y, 7) for x, y in q.coords], 1.5, steel())
+    for i, d in enumerate(np.linspace(58, line.length - 58, 15)):
+        a, b = line.interpolate(d - 2), line.interpolate(d + 2); t = math.atan2(b.y - a.y, b.x - a.x); c = line.interpolate(d); cap(c.x, c.y, t, 5, 25, 4, 4.4)
+    for a, b in ((way[0], way[1]), (way[-1], way[-2])):
+        u = (b - a) / np.linalg.norm(b - a); cap(*(a + u * 1), math.atan2(u[1], u[0]), 6, 26, 4, 22)
 bake('polygon', 'body', 520, 460, track, 60, glow=True); bake('polygon', 'ball', 30, 30, lambda: ball(13.2, mat('chrome', Base_Color=(.86, .86, .87), Metallic=1., Roughness=.09), z=18.5), 26)
 note('polygon', way=pts(way), r=13.2)
 
@@ -134,15 +152,20 @@ note('polygon', way=pts(way), r=13.2)
 D = rings(paths('flipkart.svg')[0]); D.sort(key=lambda q: -q.bounds[2] + q.bounds[0]); big = max(D, key=lambda q: q.area); full = box(*big.bounds).buffer(-1).buffer(1, 16); f = fitter(unary_union([full, box(3.5, -3, 20.5, 0)]), h=510)
 bag = f(full); eff = biggest(f(full.difference(big.buffer(.02)).buffer(-.03).buffer(.03))); eff = soften(eff, .6, .6); X0, Y0, X1, Y1 = bag.bounds
 def sack():
-    shell(bag.buffer(-14).buffer(14, 32), .62, 'sun', .52, 48, 5, step=.45)
+    shell(bag.buffer(-24).buffer(24, 32), .68, 'sun', .58, 46, 4, step=.45)
     a, b = X0 + 92, X1 - 92; top = Y1 + 74; R = 40; c = [(a, Y1 - 44), (a, top - R)] + [(a + R - R * math.cos(t), top - R + R * math.sin(t)) for t in np.linspace(.1, math.pi / 2, 12)] + [(b - R + R * math.sin(t), top - R + R * math.cos(t)) for t in np.linspace(0, math.pi / 2 - .1, 12)] + [(b, top - R), (b, Y1 - 44)]
     tube('handle', [(*p, 24) for p in c], 8.5, white())
     for x in (a, b): plug(x, Y1 - 46, math.pi / 2, 24, 13, 22, steel()); screw(x, Y1 - 72, 7, 5)
     p = plastic('sun', .46)
-    for x in (X0 + 66, X1 - 66): loft('rib', rrect(4, 200, 1.6), [(0, 0), (.4, 9), (1.4, 10)], p, (x, 0), 4)
-    for x in (X0 + 38, X1 - 38): screw(x, Y0 + 38, 10, 5)
+    y = Y1 - 108; rail_(X0 + 44, y, X1 - 44, y, 3, 13, 11, 27, (.05, .30), 11, 8.5, 1.5); coil(X1 - 60, y, X1 - 148, y, 13, 8.5, 11, 1.5, steel())
+    for x in (X0 + 150, X1 - 150): cap(x, y, 0, 13, 31, 4, 20)
+    for x in (X0 + 38, X1 - 38): screw(x, Y0 + 38, 10, 5); screw(x, Y1 - 38, 10, 5)
 bake('flipkart', 'body', 440, 560, sack, 64, glow=True)
-def speedy(): dome(eff, 24, plastic('cart', .36), r=9, z=30, step=.3)
+ex0, ey0, ex1, ey1 = eff.bounds
+def inside(y, near):
+    q = [g for g in parts(eff.buffer(-15).intersection(LineString([(ex0, y), (ex1, y)]))) if g.length > 0]; q = min(q, key=lambda g: abs(g.centroid.x - near)); return (q.centroid.x, y)
+fs = [inside(ey1 - 32, ex1 - 50), inside(ey0 + 30, 0), inside((ey0 + ey1) / 2 - 2, 20)]
+def speedy(): (shell(eff, .36, 'cart', .62, 30, 5, z=30, step=.3), [screw(*q, 7.5, 35) for q in fs])
 bake('flipkart', 'f', 440, 560, speedy, 64)
 card = lambda: mat('card', Base_Color=(.56, .33, .15), Roughness=.75)
 def parcel(w, h, tape):
@@ -156,18 +179,18 @@ note('flipkart', inside=[X0 + 26, Y0 + 26, X1 - 26, Y1 - 26], boxes=[b[:2] for b
 # ------------------------------------------------------------ Scapic: the top half floats. A copper coil holds it up
 low, high = trace('scapic.png', 128, 480)[:2]; low, high = soften(low, 4, 3), soften(high, 4, 2); hc = high.centroid; lx0, ly0, lx1, ly1 = low.bounds; cx, cy = (lx0 + lx1) / 2 - 42, (ly0 + ly1) / 2 - 12
 def base():
-    shell(low, .56, 'scarlet', .30, 44, 5, step=.4)
+    shell(low, .62, 'scarlet', .43, 44, 4, step=.4)
     rod(cx, cy - 78, cx, cy + 88, 34, 13, steel())
     for y in (-66, 62): plug(cx, cy + y, math.pi / 2, 11, 37, 34, white())
     n = 30
     for i in range(n): tube('turn', [(cx + 31 * math.cos(t), cy - 57 + 113 * i / (n - 1) + 1.8 * t / math.tau, 34 + 25 * math.sin(t)) for t in np.linspace(0, math.tau, 48)], 2.15, copper())
     wire([(cx + 28, cy + 52, 40), (cx + 58, cy + 50, 26), (cx + 66, cy + 10, 16), (cx + 92, cy - 24, 14), (cx + 108, cy - 34, 16)], copper(), 2.4); wire([(cx + 28, cy - 54, 40), (cx + 56, cy - 62, 22), (cx + 84, cy - 48, 14), (cx + 108, cy - 44, 16)], copper(), 2.4)
     plug(cx + 120, cy - 39, 0, 30, 13, 18, white()); plug(cx + 140, cy - 39, 0, 9, 8, 18, steel())
-    for q in ((lx0 + 52, cy + 22), (lx1 - 66, cy + 6)): screw(*q, 9, 5)
+    for q in ((lx0 + 50, cy + 26), (lx1 - 56, cy - 10), (cx + 62, cy - 86)): screw(*q, 9.5, 4)
 bake('scapic', 'low', 420, 480, base, 64, glow=True)
 def top():
-    q = aff.translate(high, -hc.x, -hc.y); shell(q, .46, 'scarlet', .28, 40, 5, step=.3); m = biggest(q.buffer(-19)); a = m.centroid
-    loft('puck', disc(22, 72), [(0, 0), (0, 12)] + arc(0, 12, 3, 16, 'v'), steel(True), (a.x + 8, a.y - 2), 6)
+    q = aff.translate(high, -hc.x, -hc.y); shell(q, .52, 'scarlet', .41, 40, 4, step=.3); m = biggest(q.buffer(-19)); a = m.centroid
+    loft('puck', disc(22, 72), [(0, 0), (0, 12)] + arc(0, 12, 3, 16, 'v'), steel(True), (a.x + 8, a.y - 2), 6); screw(a.x + 8, a.y - 2, 8, 20)
 bake('scapic', 'high', 260, 190, top, 64, glow=True); note('scapic', high=[hc.x, hc.y], coil=[cx, cy])
 def field():
     rod(cx, cy + 92, cx, cy + 93, 44, 14, lamp(70, (1, .35, .2)))
@@ -177,38 +200,46 @@ bake('scapic', 'hum', 420, 480, field, 64, only_glow=True)
 D = rings(paths('cisco.svg')[0]); f = fitter(unary_union(D), w=640); bars = sorted([f(q) for q in D if q.centroid.y > -12.2], key=lambda q: q.centroid.x); logo_ = f(solid_of(paths('cisco.svg')[0])); text = [q for q in parts(logo_) if q.centroid.y < f.pt(0, 12.6)[1]]; bars = [aff.scale(b, 1.5, 1.08) for b in bars]; tubes = []
 def cisco():
     for b in bars:
-        x0, y0, x1, y1 = b.bounds; w, h = x1 - x0, y1 - y0; q = aff.translate(Polygon(rrect(w, h, w / 2 - .05, 20)), (x0 + x1) / 2, (y0 + y1) / 2); shell(q, .20, 'cisco', .20, 32, 4, step=.25)
-    for q in text: shell(q, .24, 'cisco', .22, 30, 4, step=.25)
-for b in bars: x0, y0, x1, y1 = b.bounds; tubes.append([(x0 + x1) / 2, y0 + 17, y1 - 17])
-bake('cisco', 'body', 660, 350, cisco, 56, glow=True); bake('cisco', 'bead', 20, 20, lambda: ball(8.4, lamp(9, (.62, .9, 1)), z=12), 40, glow=True); note('cisco', tubes=pts(tubes))
+        x0, y0, x1, y1 = b.bounds; w, h = x1 - x0, y1 - y0; q = aff.translate(Polygon(rrect(w, h, w / 2 - .05, 20)), (x0 + x1) / 2, (y0 + y1) / 2); shell(q, .20, 'cisco', .34, 32, 4, step=.25); X = (x0 + x1) / 2; rod(X, y0 + 9, X, y1 - 9, 11, 1.5, steel()); [cap(X, Y, math.pi / 2, 5, 14, 4, 13) for Y in (y0 + 10, y1 - 10)]
+    for q in text: shell(q, .26, 'cisco', .40, 30, 4, step=.25)
+for b in bars: x0, y0, x1, y1 = b.bounds; tubes.append([(x0 + x1) / 2, y0 + 20, y1 - 20])
+bake('cisco', 'body', 660, 350, cisco, 56, glow=True); bake('cisco', 'bead', 20, 20, lambda: loft('bead', rrect(16, 13, 5), [(0, 0), (0, 13)] + arc(0, 13, 4, 18, 'v', 6), lamp(9, (.62, .9, 1), (.80, .79, .77)), (0, 0), 4), 40, glow=True); note('cisco', tubes=pts(tubes))
 
-# ------------------------------------------------------------ The keys: a clear cap over a real keyboard switch, with a lamp under it
-def carve(o, tool):
-    """One closed skin inside another, facing the other way: that is all a hollow is"""
-    bm = bmesh.new(); bm.from_mesh(tool.data); bmesh.ops.reverse_faces(bm, faces=bm.faces); bm.to_mesh(tool.data); bm.free(); me = tool.data; bpy.data.objects.remove(tool); bm = bmesh.new(); bm.from_mesh(o.data); bm.from_mesh(me); bm.to_mesh(o.data); bm.free(); return o
-def switch(down, col, x=0, y=0, s=1.0):
-    z = 0 if not down else -9; k = lambda v: v * s; at = (x, y)
-    loft('plate', rrect(k(116), k(116), k(9)), [(0, 0), (0, 6)] + arc(0, 6, 2, 9, 'v', 4), white(), at, 1)
-    loft('box', rrect(k(98), k(98), k(12)), [(0, 0), (0, 10)] + arc(0, 10, 8, 24, 'v', 6), plastic('clear', .9), at, 9)
-    for sx in (-1, 1): loft('clip', rrect(k(22), k(8), k(2)), [(0, 0), (0, 10), (1, 11)], white(), (x, y + sx * k(54)), 8); tube('leaf', [(x + sx * k(38), y - k(30), 18), (x + sx * k(38), y - k(8), 24), (x + sx * k(30), y + k(6), 28)], k(2.6), copper())
-    spiral(x, y, 14, k(31), k(24), 26 + z, 4, k(1.9), steel())
-    m = {'orange': (.95, .20, .01), 'lime': (.30, .66, .01), 'aqua': (.0, .42, .62), 'purple': (.24, .05, .72), 'pink': (.82, .03, .12), 'clear': (.9, .3, .02)}[col]; stem = mat('stem', Base_Color=m, Roughness=.3, Coat_Weight=.4)
-    cutout(box(-k(18), -k(5.4), k(18), k(5.4)).union(box(-k(5.4), -k(18), k(5.4), k(18))).buffer(-1.5).buffer(1.5, 8), 20, stem, at, 28 + z, 1.4); loft('collar', disc(k(20), 64), [(0, 0), (0, 5), (1, 6)], stem, at, 24 + z)
-    dome(Point(0, 0).buffer(k(7.4), 32), k(11), lamp(95, {'orange': (1, .5, .16), 'lime': (.7, 1, .2), 'aqua': (.3, .85, 1), 'purple': (.62, .36, 1), 'pink': (1, .22, .36), 'clear': (1, .9, .8)}[col]), (x, y + k(37)), 22)
-def key(sign, col, down, w=232, h=232, at=None, size=54, xs=(0,), s=1.0):
+# ------------------------------------------------------------ The keys: an open case, and the letter is the machine. It rides on two steel rods and lands on two springs
+KEY = dict(a1=('A', 'orange', (1, .5, .16)), j=('J', 'lime', (.7, 1, .2)), a2=('A', 'aqua', (.3, .85, 1)), y=('Y', 'purple', (.62, .36, 1)))
+def case(col, w, h, rods):
     def build():
-        z = 3 if down else 12; o = loft('cap', rrect(w, h, 44, 22), [(0, 0), (0, 5)] + arc(0, 5, 19, 60, 'v', 16) + arc(19, 60, 24, 64, 'v', 5)[1:] + [(26, 64.2), (28, 63.4), (32, 61.6), (37, 60.4), (42.5, 60)], plastic(col, .33), (0, 0), z, 70)
-        carve(o, loft('hollow', rrect(w, h, 44, 22), [(9, 1), (9, 6)] + arc(9, 6, 27, 52, 'v', 12) + [(30, 53)], None, (0, 0), z, 50))
-        for x in xs: switch(down, col, x, 0, s)
-        px, py = at or (-w / 2 + 62, h / 2 - 62); q = sign(size) if callable(sign) else words(sign, size); b = q.bounds
-        if not at: px += (b[2] - b[0] - size * .72) / 2
-        for c in parts(q): cutout(c, 3.4, lamp(3.4, (1, .97, .92), (.93, .93, .92)), (px, py), 60 + z, .9)
+        shell(Polygon(rrect(w, h, 46, 24)), .74, col, .46, 42, 4)
+        for sx in (-1, 1):
+            for sy in (-1, 1): screw(sx * (w / 2 - 38), sy * (h / 2 - 38), 9, 4, 20 + 40 * sx + 15 * sy)
+        for r in rods: rail_(*r, 3.2, 12, 10, 26)
     return build
-for n, c, col in (('a1', 'A', 'orange'), ('j', 'J', 'lime'), ('a2', 'A', 'aqua'), ('y', 'Y', 'purple')):
-    for d in (0, 1): bake(n, 'down' if d else 'up', 232, 232, key(c, col, d), 84, glow=True)
+def letter(q, holes, more=None):
+    def build():
+        if more: more()
+        for g_ in parts(q): puff(g_, [(0, 0), (.3, 13)] + arc(.3, 13, 5, 20, 'v', 8), lamp(3.2, build.glow, (.70, .69, .67)), (0, 0), 7, .3)
+        for x, y in holes: screw(x, y, 6.4, 25)
+    return build
+def spring_(): coil(-30, 0, 30, 0, 12, 9, 8, 1.7, steel())
+def twin(a, b):
+    """The same picture under another name"""
+    import shutil, __main__ as M
+    for A, B in zip(a[1:], b[1:]):
+        if a[0] in M.TOYS and A in M.TOYS[a[0]] and (M.OUT / f'{a[0]}-{A}.webp').exists(): shutil.copy(M.OUT / f'{a[0]}-{A}.webp', M.OUT / f'{b[0]}-{B}.webp'); M.TOYS.setdefault(b[0], {})[B] = M.TOYS[a[0]][A]; M.save()
+R = 44
+for n, (c, col, warm) in KEY.items():
+    q = words(c, 118, 700).buffer(2.4, 12); q = aff.translate(q, 0, 14); spots = dict(A=[(0, 57)], J=[(20, 57)], Y=[(0, -28)])[c]
+    build = letter(q, spots, None if c == 'A' else lambda: (loft('bar', rrect(112, 13, 4), [(0, 0), (0, 8)] + arc(0, 8, 2.4, 11, 'v', 4), steel(), (0, -40), 5), [screw(s_ * 44, -40, 4.6, 15) for s_ in (-1, 1)])); build.glow = warm
+    bake(n, 'body', 232, 232, case(col, 232, 232, [(s_ * R, -84, s_ * R, 84) for s_ in (-1, 1)]), 72, glow=True)
+    bake(n, 'sign', 140, 150, build, 60, glow=True)
+bake('a1', 'spring', 60, 22, spring_, 20)
+for n in ('j', 'a2', 'y'): twin(('a1', 'spring'), (n, 'spring'))
 def hi(size):
-    t = words('hi', size); back = aff.translate(unary_union([LineString([(24, 22), (24, 2), (-14, 2)]).buffer(3.6, 12, join_style=1), LineString([(-2, 15), (-16, 2), (-2, -11)]).buffer(3.6, 12, join_style=1)]), t.bounds[2] + 46, -8); return fitter(unary_union([t, back]), h=size)(unary_union([t, back]))
-for d in (0, 1): bake('enter', 'down' if d else 'up', 440, 232, key(hi, 'pink', d, 440, 232, (-84, 0), 74, (112,)), 84, glow=True)
+    t = words('hi', size, 650).buffer(2, 12); back = aff.translate(unary_union([LineString([(28, 27), (28, 0), (-20, 0)]).buffer(7.4, 12, join_style=1), LineString([(-3, 18), (-21, 0), (-3, -18)]).buffer(7.4, 12, join_style=1)]), t.bounds[2] + 62, -10); return aff.translate(unary_union([t, back]), -58, 0)
+q = hi(96); edge = q.bounds[2]; build = letter(q, [], lambda: (rod(edge - 30, -10, edge + 14, -10, 13, 4, steel()), cap(edge + 14, 0, 0, 11, 84, 5, 19))); build.glow = (1, .22, .36)
+bake('enter', 'body', 440, 232, case('pink', 440, 232, [(-178, s_ * 26, 178, s_ * 26) for s_ in (-1, 1)]), 72, glow=True)
+bake('enter', 'sign', 290, 130, build, 60, glow=True); twin(('a1', 'spring'), ('enter', 'spring'))
+note('enter', at=-24, push=round(edge + 20, 1))
 
 # ------------------------------------------------------------ The light switch: a lamp on a rail, with a spring that pushes back
 def rail():

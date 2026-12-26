@@ -18,8 +18,9 @@ export const links = {
 const post = (id: string) => `https://x.com/ajaypv4/status/${id}`;
 
 export const hero = {
+  name: "Ajay PV",
   line: "I build internet primitives that power commerce.",
-  now: "Right now that's ShopOS and Sloosh.",
+  now: "Right now that's",
   hint: "Press the keys. Or type my name.",
   typed: "That's me. Hi.",
 };
@@ -32,8 +33,6 @@ export const cursors = {
 
 export type Work = {
   id: string; machine: MachineName; name: string; when: string; role: string; text: string; how: string;
-  /** How many letter-heights wide the name is, so it can fill the screen. */
-  wide: number;
   link?: { href: string; label: string };
 };
 
@@ -43,43 +42,43 @@ export const work: Work[] = [
     id: "sloosh", machine: "sloosh", name: "Sloosh", when: "2026 to now", role: "Co-founder",
     text: "An AI studio for video and images. You bring the idea. It gets you all the way to something you'd want to post.",
     how: "It's full. Give it a shake.",
-    wide: 3.82, link: { href: "https://sloosh.ai", label: "Open Sloosh" },
+    link: { href: "https://sloosh.ai", label: "Open Sloosh" },
   },
   {
     id: "shopos", machine: "shopos", name: "ShopOS", when: "2024 to now", role: "Co-founder",
     text: "The AI-native marketing agency for consumer brands. We started in 2024. A year later Binny Bansal's 3STATE Ventures put in $20M.",
-    how: "Seven wires, one arrow. Press it and they all fire.",
-    wide: 4.54, link: { href: "https://shopos.ai", label: "Open ShopOS" },
+    how: "Seven springs, one arrow. Press it and they all fire.",
+    link: { href: "https://shopos.ai", label: "Open ShopOS" },
   },
   {
     id: "spuddish", machine: "spuddish", name: "Spuddish", when: "2024 to now", role: "Angel investor",
     text: "Making tech fun, by funding fun tech. This is where I back other people's odd ideas. Yes, it's a potato.",
     how: "Copper, zinc, potato. Press it and the bulb comes on.",
-    wide: 5.19, link: { href: "https://spuddish.com", label: "Open Spuddish" },
+    link: { href: "https://spuddish.com", label: "Open Spuddish" },
   },
   {
     id: "polygon", machine: "polygon", name: "Polygon", when: "2023 to 2024", role: "SVP and head of Developer Studio",
     text: "So, zero-knowledge proofs. You prove you know the code to the lock, and you never say the code. That was two years of my life. By the way, we also ran a community grants program. 1 billion POL.",
     how: "The balls roll to wherever you point.",
-    wide: 4.51, link: { href: "https://polygon.technology", label: "Open Polygon" },
+    link: { href: "https://polygon.technology", label: "Open Polygon" },
   },
   {
     id: "flipkart", machine: "flipkart", name: "Flipkart", when: "2020 to 2023", role: "Head of Flipkart Labs",
     text: "3D and AR, inside a shopping app a lot of India already had open. Flipkart Camera went past a billion views in two years. Yes, billion.",
     how: "Press the bag. Fragile, probably.",
-    wide: 4.27, link: { href: "https://www.flipkartlabs.com", label: "Open Flipkart Labs" },
+    link: { href: "https://www.flipkartlabs.com", label: "Open Flipkart Labs" },
   },
   {
     id: "scapic", machine: "scapic", name: "Scapic", when: "2017 to 2020", role: "Co-founder",
     text: "Make 3D and AR, write no code. We started in VR, moved to AR, then found the people who really needed it: shops. Flipkart bought the company. Before Scapic I was a founding engineer at GridRaster, streaming VR to phones.",
     how: "There's a magnet in the bottom half. Press the top one down.",
-    wide: 3.88, link: { href: "https://www.linkedin.com/company/scapic", label: "See Scapic" },
+    link: { href: "https://www.linkedin.com/company/scapic", label: "See Scapic" },
   },
   {
     id: "cisco", machine: "cisco", name: "Cisco", when: "Before GridRaster", role: "Engineer, live video",
     text: "Live video. You cut it into tiny pieces and get every piece to every screen, in order, on time. I still think about it a lot.",
     how: "Run your finger across. It's live.",
-    wide: 3.18,
+    
   },
 ];
 

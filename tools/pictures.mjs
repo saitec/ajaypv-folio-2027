@@ -20,7 +20,7 @@ await shot("docs/hero-light.jpg", "light", ".hero"); await shot("docs/hero-dark.
 const bare = ".top, .switch { display: none !important }"; // the menu slides back in after a jump
 await shot("docs/sloosh.jpg", "light", "#sloosh", undefined, bare); await shot("docs/shopos.jpg", "light", "#shopos", undefined, bare);
 await shot("docs/polygon-dark.jpg", "dark", "#polygon", undefined, bare); await shot("docs/phone.jpg", "light", ".hero", { width: 390, height: 844 });
-await shot("public/og.jpg", "light", ".hero", { width: 600, height: 315 }, `.top, .switch, .hero h1, .now, .hint, .tube { display: none !important } .hero { display: grid !important; place-items: center; padding: 0 !important; min-height: 315px !important; height: 315px; grid-template: 1fr / 1fr !important } .keys { --k: 122px !important; flex-wrap: nowrap !important; margin: 0 !important }`);
+await shot("public/og.jpg", "light", ".hero", { width: 600, height: 315 }, `.top, .switch, .who, .icons, .tube { display: none !important } .hero { display: grid !important; place-items: center; padding: 0 !important; min-height: 315px !important; height: 315px; grid-template: 1fr / 1fr !important } .keys { --k: 122px !important; flex-wrap: nowrap !important; margin: 0 !important; width: auto; gap: 14px }`);
 
 // Every section, twice on a laptop and once on a phone, and a page that shows them all
 const parts = { top: ".hero", cursors: ".toys", sloosh: "#sloosh", shopos: "#shopos", spuddish: "#spuddish", polygon: "#polygon", flipkart: "#flipkart", scapic: "#scapic", cisco: "#cisco", pattern: ".pattern", posts: ".posts", startups: ".odd", days: ".days", about: ".about", desk: ".weekend", contact: ".contact" };
