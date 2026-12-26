@@ -1,0 +1,4 @@
+:HL["/ajaypv-folio-2027/_next/static/chunks/3l8pepkp0k7zw.css","style"]
+:HL["/ajaypv-folio-2027/_next/static/media/archivo-s.p.0-z-a293ng6w6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"0qbcagwrX6y6WYsXood0o","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
