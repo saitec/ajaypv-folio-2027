@@ -166,7 +166,7 @@ The site is plain files, so it can live anywhere. This repo is set up for GitHub
 
 Push to `main`. That's all. GitHub builds the site, runs every check, and puts it on a branch called `gh-pages` only if they all pass. Then it downloads every file from the live address and compares it with what was built.
 
-The first push usually switches Pages on by itself, if the repo is public. If the address doesn't answer after ten minutes, open Settings, then Pages, choose **Deploy from a branch**, and pick `gh-pages` and `/ (root)`. Then run the job again from the Actions tab.
+Pages is already switched on. If you copy this to a new repo and the address doesn't answer after ten minutes, open Settings, then Pages, choose **Deploy from a branch**, and pick `gh-pages` and `/ (root)`.
 
 **If a bad version gets out:** find the commit on GitHub, press Revert, and merge it. The old version is back in a few minutes.
 
@@ -178,6 +178,8 @@ The address points at the old site until someone changes it. When Ajay is happy:
 2. In Settings, then Pages, type `ajaypv.com` as the custom domain.
 3. Where the domain was bought, point it at GitHub. [GitHub's page on this](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) has the exact values.
 4. Wait for the change to spread, then tick **Enforce HTTPS**.
+
+Do step 3 before step 1 if you can't do them together. Once the CNAME file is in, the github.io address sends everyone to ajaypv.com, and until the domain moves that's still the old site.
 
 Keep the old site until the new one answers at the address.
 
