@@ -83,7 +83,7 @@ ac = arrow.centroid
 def point():
     q = aff.translate(arrow, -ac.x, -ac.y); shell(q, .36, 'clear', .5, 34, 5); dome(q.buffer(-13), 9, lamp(5, (1, .95, .88)), z=5, r=4); puff(soften(q.buffer(-18), 5, 3), [(0, 0), (.4, 8)] + arc(.4, 8, 3, 12, 'v', 6), brushed(), (0, 0), 12, .3)
 bake('shopos', 'arrow', 216, 216, point, 50, glow=True)
-bake('shopos', 'spark', 12, 12, lambda: ball(4.6, lamp(26, (1, .96, .88)), z=17), 34, only_glow=True)
+bake('shopos', 'spark', 12, 12, lambda: ball(4.6, lamp(9, (1, .96, .88)), z=17), 34, only_glow=True)
 note('shopos', cables=[pts(c[::-1]) for c in cables], arrow=[ac.x, ac.y], hub=hub)
 
 # ------------------------------------------------------------ Spuddish: a potato battery. One copper plate, one zinc nail, one bulb
@@ -217,3 +217,15 @@ def rail():
 bake('toggle', 'body', 220, 104, rail, glow=True); bake('toggle', 'spring', 100, 20, lambda: coil(-50, 0, 50, 0, 16, 7.4, 10, 1.4, steel()), 10, shadow=False)
 bake('toggle', 'knob', 62, 62, lambda: (loft('rim', disc(30, 96), [(0, 0), (0, 14)] + arc(0, 14, 4, 20, 'v') + arc(4, 20, 8, 16, 'h', 4), steel(True), (0, 0), 14), ball(21, lamp(4, (1, .93, .8)), z=30)), 44, glow=True)
 note('toggle', at=[-42, 28], end=74)
+
+# ------------------------------------------------------------ The scroll marker: a marble in a glass tube. It takes the colour of the company on screen
+def glass():
+    loft('tube', rrect(30, 420, 14.9, 24), tray(.17, 1.2, 15), plastic('clear', 1.2))
+    if LIT[0]: tube('thread', [(x, y, 3) for x, y in rrect(26, 416, 12.9, 24)], .7, lamp(4, (1, .98, .95)), closed=True)
+bake('scroll', 'tube', 30, 420, glass, 36, glow=True)
+MARBLES = dict(plain='orange', sloosh='sun', shopos='ink', spuddish='spud', polygon='violet', flipkart='cart', scapic='scarlet', cisco='cisco')
+def marble(col):
+    def build(): ball(10.6, plastic(col, .5), z=16); ball(4.6, lamp(9, GLINT.get(col, (1, .95, .86))), z=16)
+    return build
+GLINT = dict(orange=(1, .45, .1), sun=(1, .8, .2), spud=(1, .7, .25), violet=(.55, .3, 1), cart=(.25, .4, 1), scarlet=(1, .2, .12), cisco=(.3, .75, 1))
+for k, c in MARBLES.items(): bake('scroll', k, 24, 24, marble(c), 54, glow=True)

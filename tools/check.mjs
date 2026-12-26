@@ -18,7 +18,7 @@ const checks = {
     let n = 0;
     const there = (f) => { n++; ok(existsSync(`out/toys/${f}.webp`), `missing ${f}.webp`); };
     for (const [toy, parts] of Object.entries(JSON.parse(readFileSync("lib/toys.json", "utf8")))) {
-      there(toy);
+      if (toy !== "scroll") there(toy);
       for (const [part, l] of Object.entries(parts)) if (part !== "info") { if (l.glow !== 2) there(`${toy}-${part}`); if (l.glow) there(`${toy}-${part}-glow`); }
     }
     ok(n > 60, `only ${n} pictures listed`);
@@ -86,17 +86,16 @@ const checks = {
       ok(seen.size === 2, `expected two shades by ${t}, got ${[...seen].join(" and ")}`);
     }
   },
-  async "loose screws float down the page and keep off the words"(open) {
-    const p = await open();
-    const ink = (rect) => p.evaluate((r) => { const c = document.querySelector(".drift"), k = c.width / innerWidth; const d = c.getContext("2d").getImageData(r[0] * k, r[1] * k, Math.max(1, r[2] * k), Math.max(1, r[3] * k)).data; let n = 0, h = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 60) { n++; h = (h * 31 + i) | 0; } return { part: n / (d.length / 4), h }; }, rect);
-    await p.waitForTimeout(800);
-    const a = await ink([0, 0, 1280, 800]);
-    ok(a.part > 0.004, "there are no loose parts");
-    await go(p, "#shopos .words"); await p.waitForTimeout(3500);
-    ok((await ink([0, 0, 1280, 800])).h !== a.h, "they did not move");
-    const b = await p.locator("#shopos .words").boundingBox();
-    const over = (await ink([b.x, b.y, b.width, b.height])).part;
-    ok(over < 0.03, `${Math.round(over * 100)}% of the words are covered`);
+  async "the marble shows where you are"(open) {
+    const p = await open(), at = () => p.evaluate(() => { const t = document.querySelector(".tube").getBoundingClientRect(), m = document.querySelector(".marble").getBoundingClientRect(); return (m.top - t.top) / t.height; });
+    const colour = () => p.evaluate(() => [...document.querySelectorAll(".marble span")].filter((e) => +getComputedStyle(e).opacity > 0.9).map((e) => e.dataset.for).join());
+    await p.waitForTimeout(900); ok((await at()) < 0.06, "it does not start at the top"); ok((await colour()) === "plain", "it starts coloured");
+    await go(p, "#polygon"); await p.waitForTimeout(1500);
+    ok((await colour()) === "polygon", `it is ${await colour()} at Polygon`);
+    const t = await p.locator(".tube").boundingBox(), x = t.x + t.width / 2;
+    await p.mouse.move(x, t.y + t.height / 2); await p.mouse.down(); await p.mouse.move(x, t.y + t.height - 2, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(1500);
+    ok((await at()) > 0.94, "dragging it down did not work");
+    ok(await p.evaluate(() => scrollY + innerHeight > document.documentElement.scrollHeight - 4), "dragging it did not move the page");
   },
   async "lights off lights the keys"(open) {
     const p = await open();

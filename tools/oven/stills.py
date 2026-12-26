@@ -16,6 +16,7 @@ def rest(t):
     if t == 'toggle': x = I['at'][0]; return [('body', 0, 0), ('spring', (x + 27 + I['end']) / 2, 0), ('knob', x, 0)]
     return [('up', 0, 0)]
 for t in T:
+    if t == "scroll": continue  # Marble.tsx puts that one together
     L = {k: v for k, v in T[t].items() if k != 'info'}; big = max(L.values(), key=lambda l: l['w'] * l['h']); K = 1.6 if big['w'] < 500 else 1.4
     W, H = round(big['w'] * K), round(big['h'] * K); C = Image.new('RGBA', (W, H))
     for l, x, y in rest(t):

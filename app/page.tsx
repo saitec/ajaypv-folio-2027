@@ -2,9 +2,9 @@ import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
 import { Days } from "@/components/Days";
 import { Desk } from "@/components/Desk";
-import { Drift } from "@/components/Drift";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Marble } from "@/components/Marble";
 import { Pattern } from "@/components/Pattern";
 import { Posts } from "@/components/Posts";
 import { Startups } from "@/components/Startups";
@@ -14,7 +14,6 @@ import { Work } from "@/components/Work";
 export default function Page() {
   return (
     <>
-      <Drift />
       <Header />
       <main id="top">
         <Hero />
@@ -28,6 +27,7 @@ export default function Page() {
         <Desk />
         <Contact />
       </main>
+      <Marble />
     </>
   );
 }

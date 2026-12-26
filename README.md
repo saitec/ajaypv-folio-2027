@@ -28,7 +28,7 @@ The page itself is only white, grey and black. All the colour comes from the mac
 9. **The desk.** Weekend projects and life things, all loose. Drag them, throw them. They can't fall off.
 10. **Say hi.** Press Enter, and the email address is on your clipboard.
 
-Loose screws, springs and nuts drift down the page behind everything. You can see them through the plastic. They keep off the words, and you can knock them about with the mouse.
+At the right edge there's a marble in a glass tube. It rolls down as you scroll, so you always know how far you are, and it takes the colour of the company you're looking at. You can drag it. On a phone it only shows while the page is moving.
 
 The switch at the top right turns the lights off. It's a machine too. Every key has a real little lamp in its switch. In the dark they light up one after the other, and flare when you press them. The machines light up along their edges. The company names are neon signs that buzz on when you arrive.
 
@@ -109,8 +109,6 @@ oven/bin/python tools/oven/stills.py
 ```
 
 One big picture takes three to five minutes on four processor cores. All of them take a bit under two hours. Leave the name off and it only bakes what's missing, so you can stop it and start it again. The second command makes the plain pictures that show before everything has loaded.
-
-The loose screws and springs come from `tools/parts/parts.py`.
 
 ## How the cursors work
 

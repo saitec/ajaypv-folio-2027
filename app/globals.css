@@ -15,10 +15,7 @@
 [data-theme="dark"][data-room] { --paper: #000000; }
 
 html { background: var(--paper); transition: --paper 0.7s cubic-bezier(0.3, 0, 0.2, 1); scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
-/* No background here: the loose screws float between the page and the words */
 body { color: var(--ink); font: 600 var(--read)/1.3 var(--face), system-ui, sans-serif; letter-spacing: -0.02em; cursor: var(--c-arrow); -webkit-font-smoothing: antialiased; }
-.drift { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; }
-.drift.near { filter: blur(8px); }
 a, button { cursor: var(--c-hand); color: inherit; }
 ::selection { background: var(--ink); color: var(--paper); }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-radius: 12px; }
@@ -27,9 +24,9 @@ h1, h2, .big, .name, .post, .pattern { font-weight: 900; font-stretch: 112%; let
 .small { font: inherit; letter-spacing: inherit; }
 .small, .hint, .how, .role { color: var(--soft); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.go, .list a strong, .where a, footer a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.go, .list a strong, .where a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .go { font-weight: 800; display: inline-block; padding-block: 8px; background: none; }
-.go:hover, .where a:hover, footer a:hover { text-decoration-color: currentColor; }
+.go:hover, .where a:hover { text-decoration-color: currentColor; }
 /* A company name is as wide as the screen */
 .name { color: var(--ink); font-stretch: 116%; font-size: calc((100vw - 2 * var(--edge)) / var(--wide)); letter-spacing: -0.05em; line-height: 0.76; margin-left: -0.045em; white-space: nowrap; }
 /* At night it is a sign: off until you walk in, then it buzzes on */
@@ -164,7 +161,6 @@ p { text-wrap: pretty; }
 .contact .words { grid-area: 2 / 1 / 3 / 7; align-self: center; z-index: 2; }
 .mail { display: inline-block; font-weight: 900; font-stretch: 112%; font-size: clamp(1.7rem, 3.8vw, 4rem); letter-spacing: -0.05em; }
 .where { display: flex; gap: 2rem; } .where a { padding-block: 8px; }
-footer { grid-column: 1 / -1; padding-top: 14vh; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 3rem; font-size: 1rem; color: var(--soft); }
 
 /* Phones: one column, machines big enough to poke */
 @media (max-width: 800px) {
@@ -211,3 +207,20 @@ footer { grid-column: 1 / -1; padding-top: 14vh; display: flex; flex-wrap: wrap;
 .lost p, .lost a { position: relative; z-index: 2; }
 .lost a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) { .lost { grid-template-columns: 100%; } .lost h1 { font-size: 40vw; } .lost .machine { position: relative; right: auto; top: auto; width: 100%; translate: none; } }
+
+/* Where you are: a marble in a glass tube. --u is one unit of the baked pictures */
+[data-marble] { scrollbar-width: none; }
+[data-marble]::-webkit-scrollbar { display: none; }
+.tube { --u: clamp(0.42px, 0.105vh, 1px); position: fixed; z-index: 40; right: calc((var(--edge) - 30 * var(--u)) / 2); top: 50%; width: calc(30 * var(--u)); height: calc(420 * var(--u)); translate: 0 -50%; cursor: var(--c-hand); touch-action: none; }
+.tube::before { content: ""; position: absolute; inset: -12px -14px; }
+.tube img { position: absolute; left: 50%; top: 50%; max-width: none; translate: -50% -50%; pointer-events: none; user-select: none; }
+.tube .glow { opacity: 0; mix-blend-mode: plus-lighter; transition: opacity 0.6s; }
+[data-theme="dark"] .tube .glow { opacity: 1; }
+[data-theme="dark"] .tube > .glow { opacity: 0.32; }
+.marble { position: absolute; left: 50%; top: calc((15 + 390 * var(--at, 0)) * var(--u)); }
+.marble span { position: absolute; opacity: 0; transition: opacity 0.45s; }
+.marble [data-for="plain"], [data-room="sloosh"] [data-for="sloosh"], [data-room="shopos"] [data-for="shopos"], [data-room="spuddish"] [data-for="spuddish"], [data-room="polygon"] [data-for="polygon"], [data-room="flipkart"] [data-for="flipkart"], [data-room="scapic"] [data-for="scapic"], [data-room="cisco"] [data-for="cisco"] { opacity: 1; }
+[data-room] .marble [data-for="plain"] { opacity: 0; }
+/* On a phone it only shows while the page is moving */
+@media (max-width: 760px), (pointer: coarse) { .tube { --u: 0.5px; pointer-events: none; opacity: 0; transition: opacity 0.5s; } .tube[data-on] { opacity: 1; transition-duration: 0.15s; } }
+@media print, (scripting: none) { .tube { display: none; } }

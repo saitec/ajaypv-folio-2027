@@ -20,9 +20,9 @@ node tools/shots.mjs phone dark .hero
 - Looks: `app/globals.css`. One file.
 - A machine: `components/Machine.tsx` loads the pictures, draws them on one canvas and tells the rig about the pointer, the scroll and the theme. `components/rigs.ts` is how each one moves. Pictures are in `public/toys/`, their sizes and positions in `lib/toys.json` (written by the oven, never by hand).
 - The page turning a shade greyer at each company: `components/Work.tsx` sets `data-room` on `<html>`.
-- The loose screws and springs: `components/Drift.tsx`, pictures in `public/parts/`.
+- The scroll marker: `components/Marble.tsx`, a marble in a glass tube. It replaces the browser's own scrollbar. Its colour follows `data-room`, in `globals.css`.
 - The six cursors: `components/cursors/`. `Cursors.tsx` puts one or all of them on the page.
-- Baking machines: `tools/oven/` (`toys.py` is the designs, `bake.py --draft <name>` a quick look). Loose parts: `tools/parts/`.
+- Baking machines: `tools/oven/` (`toys.py` is the designs, `bake.py --draft <name>` a quick look).
 
 - Going live: `.github/workflows/deploy.yml` runs the checks, then `tools/deploy.sh` (puts `out/` on `gh-pages`) and `tools/verify-live.mjs` (compares every live file). Don't edit `gh-pages` by hand.
 - After a visible change: `node tools/pictures.mjs` retakes the README's pictures, `docs/gallery.md`, the moving picture and the share picture. Look at them before you commit.
@@ -32,7 +32,7 @@ node tools/shots.mjs phone dark .hero
 1. **Never invent anything about Ajay.** No made-up posts, numbers, quotes or dates. Posts are copied word for word and linked.
 2. Keep the original cursor motion, timing, sizes and colours. `gl.ts`, `math.ts`, `rigs.ts` and `sand.ts` are untouched. In `shaders.ts` only the lines about `uDark` were added, and they do nothing by day.
 3. No gears, no flat filled shapes, nothing empty. Each machine is the real logo with one thing in it that really works. Thick rounded walls, thin floor, steel and copper parts, a coloured shadow. Next to the six cursors it must not look like the cheap one.
-4. Leave `body` without a background. The loose parts sit between the page and the words, and a background would hide them.
+4. Nothing floats about behind the words. There used to be loose screws and springs, and they looked bad.
 5. Company colours only, from the real logos. No pink on ShopOS. The page itself is only white, grey or black, and so are the words.
 6. Light is the default, whatever the computer prefers.
 7. Every file path in code goes through `asset()` so the site works from a sub-folder.

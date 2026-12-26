@@ -12,4 +12,4 @@
 
 The posts on the page are Ajay's own, word for word, each with its link. Company names belong to their companies.
 
-The machines and keys in `public/toys/`, and the loose parts in `public/parts/`, were modelled and rendered for this site. The source is in `tools/oven/` and `tools/parts/`.
+The machines and keys in `public/toys/` were modelled and rendered for this site. The source is in `tools/oven/`.
