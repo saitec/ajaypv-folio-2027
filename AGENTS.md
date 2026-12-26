@@ -1,0 +1,39 @@
+# For agents
+
+Ajay PV's personal site. Next.js, exported as plain files. No server, no database, no keys.
+
+## Before you say it's done
+
+```bash
+npm run build && npm run check
+```
+
+Then look at pictures of what you changed, in light and dark, on a laptop and a phone:
+
+```bash
+node tools/shots.mjs phone dark .hero
+```
+
+## Where things are
+
+- Words: `content/site.ts`. All of them.
+- Looks: `app/globals.css`. One file.
+- A machine: `components/Machine.tsx` loads the pictures, draws them on one canvas and tells the rig about the pointer, the scroll and the theme. `components/rigs.ts` is how each one moves. Pictures are in `public/toys/`, their sizes and positions in `lib/toys.json` (written by the oven, never by hand).
+- The page turning a shade greyer at each company: `components/Work.tsx` sets `data-room` on `<html>`.
+- The loose screws and springs: `components/Drift.tsx`, pictures in `public/parts/`.
+- The six cursors: `components/cursors/`. `Cursors.tsx` puts one or all of them on the page.
+- Baking machines: `tools/oven/` (`toys.py` is the designs, `bake.py --draft <name>` a quick look). Loose parts: `tools/parts/`.
+
+## Rules
+
+1. **Never invent anything about Ajay.** No made-up posts, numbers, quotes or dates. Posts are copied word for word and linked.
+2. Keep the original cursor motion, timing, sizes and colours. `gl.ts`, `math.ts`, `rigs.ts` and `sand.ts` are untouched. In `shaders.ts` only the lines about `uDark` were added, and they do nothing by day.
+3. No gears, no flat filled shapes, nothing empty. Each machine is the real logo with one thing in it that really works. Thick rounded walls, thin floor, steel and copper parts, a coloured shadow. Next to the six cursors it must not look like the cheap one.
+4. Leave `body` without a background. The loose parts sit between the page and the words, and a background would hide them.
+5. Company colours only, from the real logos. No pink on ShopOS. The page itself is only white, grey or black, and so are the words.
+6. Light is the default, whatever the computer prefers.
+7. Every file path in code goes through `asset()` so the site works from a sub-folder.
+8. Plain words. No long dashes. If you would not say it out loud, rewrite it.
+9. Every new machine needs a keyboard way to use it and must hold still for people who ask for less motion.
+10. A baked picture has room round it for its shadow and light (the `margin` in `bake.py`). `frame()` gives the size with that room, so a machine's box is bigger than it looks.
+11. `World.time` stands still and `calm` is true when somebody asks for less motion. A rig must return early then, and the lamps may still fade.
