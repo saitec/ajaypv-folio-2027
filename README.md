@@ -2,6 +2,8 @@
 
 The personal site of Ajay PV, co-founder of ShopOS and Sloosh.
 
+**See it live: [saitec.github.io/ajaypv-folio-2027](https://saitec.github.io/ajaypv-folio-2027/)**
+
 Seven of the companies Ajay has worked on are small see-through machines you can press, push or slide. Each one is the company's real logo, opened up. Sloosh is full of something yellow, and it slops about. ShopOS is a black star with seven wires running to one white arrow. Spuddish is a potato that lights a bulb.
 
 The page itself is only white, grey and black. All the colour comes from the machines, and each machine is in its company's own colour: yellow for Sloosh, black and white for ShopOS, purple for Polygon, yellow and blue for Flipkart, red for Scapic, blue for Cisco.
