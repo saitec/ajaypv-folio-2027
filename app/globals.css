@@ -61,13 +61,16 @@ p { text-wrap: pretty; }
 .hero h1 { margin-left: -0.05em; }
 .who p { max-width: 21em; margin-top: 0.8em; font-size: 1.14em; line-height: 1.42; }
 .who h1 + p { margin-top: 1.6em; }
-.icons { --i: min(12.6vw, 21svh); display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; align-content: center; justify-items: center; }
-.icons li { display: grid; grid-template-rows: var(--i) auto; justify-items: center; align-items: center; min-width: 0; }
+.icons { --i: min(12.6vw, 21svh); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; align-content: center; }
+.icons li { display: flex; flex-direction: column; align-items: center; min-width: 0; --r: 1; }
+.icons [data-for="shopos"] { --r: 0.95; } .icons [data-for="polygon"] { --r: 1.103; } .icons [data-for="flipkart"] { --r: 0.826; } .icons [data-for="scapic"] { --r: 0.901; }
 .icons li:nth-child(n + 5) { translate: 50% 0; }
 .icons a { padding: 4px 8px 8px; font-size: 0.94em; text-transform: lowercase; }
 .icons a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
-.icons .machine { height: calc(var(--i) * 1.16); margin: calc(var(--i) * -0.08) -20%; }
-.icons [data-for="sloosh"] .machine, .icons [data-for="cisco"] .machine { height: auto; width: calc(var(--i) * 1.34); }
+/* Real widths, no percentages and no width worked out from a height: Safari counts those differently and pushes the row sideways */
+.icons .machine { flex: none; --h: calc(var(--i) * 1.16); height: var(--h); width: calc(var(--h) * var(--r)); margin-block: calc(var(--i) * -0.08); }
+.icons [data-for="sloosh"] .machine, .icons [data-for="cisco"] .machine { --w: calc(var(--i) * 1.34); --h: calc(var(--w) * var(--r)); width: var(--w); height: var(--h); margin-block: calc((var(--i) - var(--h)) * 0.7) calc((var(--i) - var(--h)) * 0.3); }
+.icons [data-for="sloosh"] { --r: 0.523; } .icons [data-for="cisco"] { --r: 0.598; }
 .keys { --k: min(18vw, 27svh); grid-column: 1 / -1; display: flex; justify-content: space-between; }
 /* the picture has 72 of room for its shadow round a key of 232 */
 .keys .machine { width: calc(var(--k) * 1.62); margin: calc(var(--k) * -0.27) calc(var(--k) * -0.31); flex: none; pointer-events: none; }
@@ -165,6 +168,13 @@ dl div:last-child { border-bottom: 1px solid var(--line); }
 .mail { display: inline-block; font-weight: 300; font-size: var(--h3); letter-spacing: -0.02em; }
 .where { display: flex; gap: 1.8rem; } .where a { padding-block: 10px; }
 
+/* A tablet held upright: everything in one column, so nothing leaves a hole */
+@media (min-width: 801px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 7vh 0; align-content: space-between; padding-bottom: 5vh; }
+  .icons { --i: 19vw; gap: 26px 10px; }
+  .who p { max-width: none; font-size: 1.4em; }
+}
+
 /* Phones: one column, machines big enough to poke */
 @media (max-width: 800px) {
   .top { height: 60px; gap: 14px; font-size: 1rem; padding-right: calc(var(--edge) + 92px); }
@@ -173,7 +183,9 @@ dl div:last-child { border-bottom: 1px solid var(--line); }
   .hero { display: flex; flex-direction: column; gap: 0; padding-top: 80px; min-height: 0; }
   .keys { order: 1; } .icons { order: 2; }
   .hero h1 { font-size: 19vw; }
-  .icons { --i: 34vw; grid-template-columns: 1fr 1fr; margin: 56px 0 10vh; gap: 22px 8px; }
+  .icons { --i: 33vw; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 56px 0 10vh; gap: 26px 8px; }
+  /* The two wide ones would leave a hole above their names */
+  .icons :is([data-for="sloosh"], [data-for="cisco"]) .machine { --w: calc(var(--i) * 1.26); }
   .icons li:nth-child(n + 5) { translate: none; } .icons li:last-child { grid-column: 1 / -1; }
   .keys { --k: 41vw; flex-wrap: wrap; gap: 20px 0; margin-top: 44px; justify-content: space-between; }
   .toys, .piece, .odd, .days, .about, .contact { display: block; min-height: 0; }

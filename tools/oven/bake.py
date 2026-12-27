@@ -38,7 +38,7 @@ def frame(w, h, build, page, samples, shadow=True):
 _blank = {}
 def tidy(ink, a, margin, name, q, scale=SCALE):
     y, x = np.mgrid[0:a.shape[0], 0:a.shape[1]]; k = np.clip(np.minimum.reduce([x, y, a.shape[1] - 1 - x, a.shape[0] - 1 - y]) / (margin * scale * .7), 0, 1); k = k * k * (3 - 2 * k)
-    f = np.clip((a - .012) / .05, 0, 1); k = k * f * f * (3 - 2 * f)  # a trace of light far from the thing would show as a box
+    f = np.clip((a - .02) / .09, 0, 1); k = k * f * f * (3 - 2 * f)  # a trace of light far from the thing would show as a box
     a = a * k; ink = ink * k[..., None]; rgb = np.where(a[..., None] > 0, ink / np.maximum(a, 1e-4)[..., None], 0)
     Image.fromarray((np.clip(np.dstack([rgb, a]), 0, 1) * 255 + .5).astype('uint8'), 'RGBA').save(OUT / f'{name}.webp', quality=q, method=6, alpha_quality=90)
 

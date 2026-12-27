@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit
       # Without its own domain the site is served from /repo-name. With public/CNAME it is served from the top.
       - name: Work out the address
         id: where

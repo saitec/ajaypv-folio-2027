@@ -215,7 +215,7 @@ function scapic(): Rig {
     },
     press(w) { lamp.flare = 1; hum.flare = 1.3; if (w.calm) return; up.v += 430; tilt.v += (w.mx > high[0] ? 1 : -1) * 1.6; },
     draw({ put }, w) {
-      put("low", 0, 0, { light: lamp.level(w) }); put("hum", 0, 0, { light: hum.level(w) * (0.9 + 0.1 * sin(w.time * 47)) }); put("high", high[0], high[1] + up.x, { turn: tilt.x, light: lamp.level(w) });
+      put("low", 0, 0, { light: lamp.level(w) }); put("hum", 0, 0, { light: (hum.level(w) - 0.35 * (1 - w.dark)) * (0.9 + 0.1 * sin(w.time * 47)) }); put("high", high[0], high[1] + up.x, { turn: tilt.x, light: lamp.level(w) });
     },
     p: () => up.x / 12,
   };

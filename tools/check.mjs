@@ -4,7 +4,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { serve } from "./serve.mjs";
-const { chromium } = createRequire(import.meta.url)("playwright");
+const playwright = createRequire(import.meta.url)("playwright"), { chromium } = playwright;
 
 const base = process.env.NEXT_PUBLIC_BASE ?? "", only = process.argv[2] ?? "";
 const words = readFileSync("content/site.ts", "utf8");
@@ -192,6 +192,19 @@ const checks = {
       ok(over <= 0, `${over}px too wide at ${width}`);
       await p.context().close();
     }
+  },
+  async "the icons line up in Safari too"() {
+    // Safari works out widths its own way, and once pushed this whole grid off the right edge
+    let b; try { b = await playwright.webkit.launch(); } catch (e) { if (process.env.CI) throw e; return; }
+    try {
+      for (const width of [320, 390, 430, 820, 1180, 1440]) {
+        const p = await b.newPage({ viewport: { width, height: 844 } }); await p.goto(s.url, { waitUntil: "load" });
+        const off = await p.evaluate(() => { const all = [...document.querySelectorAll(".icons li")].map((l) => [l.dataset.for, l.querySelector(".machine").getBoundingClientRect(), l.querySelector("a").getBoundingClientRect()]); return all.filter(([, m, a]) => m.left < 0 || m.right > innerWidth || Math.abs(m.left + m.right - a.left - a.right) > 3).map(([n]) => n); });
+        ok(!off.length, `${off} out of line at ${width}`);
+        if (width < 500) { const gap = await p.evaluate(() => { const g = document.querySelector(".icons").getBoundingClientRect(); return Math.abs(g.left - (innerWidth - g.right)); }); ok(gap < 2, `the grid is ${gap}px off centre at ${width}`); }
+        await p.close();
+      }
+    } finally { await b.close(); }
   },
   async "less motion means it holds still"(open) {
     const p = await open({ reducedMotion: "reduce" });
