@@ -4,21 +4,21 @@ The personal site of Ajay PV, co-founder of ShopOS and Sloosh.
 
 **Hosted version:** https://saitec.github.io/ajaypv-folio-2027/
 
-Seven of the companies Ajay has worked on are small see-through machines you can press, push or slide. Each one is the company's real logo, opened up. Sloosh is full of something yellow, and it slops about. ShopOS is a black star with seven wires running to one white arrow. Spuddish is a potato that lights a bulb.
+Seven of the companies Ajay has worked on are small see-through machines you can press, push or slide. Each one is the company's real logo, opened up. Sloosh is full of something yellow, and it slops about. ShopOS is a black star with seven springs feeding one white arrow. Spuddish is a potato that lights a bulb.
 
-The page itself is only white, grey and black. All the colour comes from the machines, and each machine is in its company's own colour: yellow for Sloosh, black and white for ShopOS, purple for Polygon, yellow and blue for Flipkart, red for Scapic, blue for Cisco.
+The page itself is only paper white, or black with the lights off. The type is thin and lowercase, with hairlines between the sections. All the colour comes from the machines, and each machine is in its company's own colour: yellow for Sloosh, black and white for ShopOS, purple for Polygon, yellow and blue for Flipkart, red for Scapic, blue for Cisco.
 
 ![Typing Ajay's name on the see-through keys, then turning the lights off](docs/tour.gif)
 
 ## What's on the page
 
-1. **Four keys that spell AJAY.** Press them with a mouse or a thumb. Or type "ajay" on your real keyboard and see what happens.
+1. **Seven small machines and four keys that spell AJAY.** Every company is there to poke, and its name takes you down to it. Each letter rides on two steel rods and lands on two springs. Press them with a mouse or a thumb. Or type "ajay" on your real keyboard and see what happens.
 2. **Six cursors.** The arrow, the hand, the text caret, the magnifier, the move arrows and the hourglass, each one a little toy with springs in it. These are the original transparent cursors by ozzyx that the whole site grew from.
 3. **Seven companies, seven machines.** Newest first.
    - **Sloosh.** The letters are full. Scroll, and it sloshes. The eyes are loose, and they look at you.
-   - **ShopOS.** Lights run down seven cables into the middle. Press it and they all go at once.
+   - **ShopOS.** Lights run down seven sprung rods into the middle. Press it and they all go at once.
    - **Spuddish.** A copper plate, a zinc nail and a potato really do make a battery. Press it and the bulb comes on.
-   - **Polygon.** Eleven steel balls on a purple road. They roll towards your mouse and bump into each other.
+   - **Polygon.** Eleven steel balls on a purple track with steel rails. They roll towards your mouse and bump into each other.
    - **Flipkart.** The shopping bag, with four parcels loose inside.
    - **Scapic.** There's a copper coil in the bottom half, so the top half floats.
    - **Cisco.** Nine tubes, nine beads, one live signal.
@@ -32,13 +32,13 @@ The page itself is only white, grey and black. All the colour comes from the mac
 
 At the right edge there's a marble in a glass tube. It rolls down as you scroll, so you always know how far you are, and it takes the colour of the company you're looking at. You can drag it. On a phone it only shows while the page is moving.
 
-The switch at the top right turns the lights off. It's a machine too. Every key has a real little lamp in its switch. In the dark they light up one after the other, and flare when you press them. The machines light up along their edges. The company names are neon signs that buzz on when you arrive.
+The switch at the top right turns the lights off. It's a machine too. Every letter is a little lamp. In the dark they light up one after the other, and flare when you press them. The machines light up along their edges.
 
 ![The same page at night](docs/hero-dark.jpg)
 
 | Sloosh | ShopOS |
 | --- | --- |
-| ![The Sloosh logo as a yellow see-through tank, half full, with googly eyes](docs/sloosh.jpg) | ![The ShopOS star in smoked black plastic, with white cables and a steel arrow](docs/shopos.jpg) |
+| ![The Sloosh logo as a yellow see-through tank, half full, with googly eyes](docs/sloosh.jpg) | ![The ShopOS star in smoked black plastic, with steel springs and a white arrow](docs/shopos.jpg) |
 
 | Polygon, at night | On a phone |
 | --- | --- |
@@ -80,7 +80,7 @@ They look like 3D running in your browser. They're pictures of 3D, with real phy
 
 Each thing was built as a model in Blender, then lit and photographed from straight above. The body and the loose parts are separate pictures: the bag is one, each parcel is another. The page puts them back together sixty times a second and works out where everything should be. Springs, gravity, bumps, water. That's in `components/rigs.ts`, one short piece of code for each machine.
 
-**Why you can see through them.** Every picture is taken twice, once on white paper and once on black. Whatever changed between the two is what you'd see through the plastic. So each picture knows exactly how clear it is at every point, coloured shadow included. The same file works on a white page, on a black one, and over the big black letters. That trick, and the way the models are built, came from [Shreyas Karanth's site](THIRD-PARTY.md).
+**Why you can see through them.** Every picture is taken twice, once on white paper and once on black. Whatever changed between the two is what you'd see through the plastic. So each picture knows exactly how clear it is at every point, coloured shadow included. The same file works on a white page, on a black one, and over another machine. That trick, and the way the models are built, came from [Shreyas Karanth's site](THIRD-PARTY.md).
 
 **Why they glow.** There's a third picture with the room dark and only the lamps on. At night the page adds that light on top. When you press something, it adds more.
 
