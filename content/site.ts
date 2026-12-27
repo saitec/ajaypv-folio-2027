@@ -92,7 +92,6 @@ export const patternEnd = ["There's a pattern here.", "Every fast primitive on t
 
 /** Real posts, word for word. Never edit one: link a different post instead. */
 export const posts = [
-  { text: "Hired her for growth. Didn't realise she meant our GPU bill 🙈", href: post("2128554496225939831") },
   { text: "I think a lot of us have found a very productive way to procrastinate.", href: post("2133187165073076428") },
   { text: "What happens when you give all of them enough tokens?", href: post("2134959569981841500"), set: "On people with great taste who never had the skills to build:" },
   { text: "1,000s of tutorials teach you to make AI influencers. No one teaches you to make them look real.", href: post("2116148087811199392") },
